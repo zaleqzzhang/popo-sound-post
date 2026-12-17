@@ -378,12 +378,24 @@
         <path d="M40 200c42-130 179-174 337-156 132 14 236-4 369 23 144 30 274 94 315 214 37 110-48 200-173 229-103 24-163 60-283 75-143 18-256 13-381-22-150-43-250-147-184-363Z" fill="url(#map-land)" filter="url(#map-shadow)"/>
         <path d="M74 388c160 56 310 41 467 5 160-37 340-43 490 30-93 112-217 158-353 175-137 17-264 15-377-19-101-30-177-87-227-191Z" fill="#78c690" opacity=".56"/>
         <g fill="none" stroke="#fff8dc" stroke-width="20" stroke-linecap="round" opacity=".95">
-          <path d="M85 165c106 6 130 119 232 121 98 2 127-108 231-112 95-4 142 118 245 119 96 1 137-94 223-102"/>
-          <path d="M86 435c108 68 140 126 240 133 105 7 146-108 246-112 103-4 149 115 252 119 94 4 133-72 200-91"/>
+          <path d="M110 90C162 90 212 200 275 200S408 83 462 83S592 193 649 193S780 83 836 83S956 193 1001 193"/>
+          <path d="M110 414C164 414 214 538 275 538S406 407 462 407S602 538 660 538S790 407 847 407S952 474 1001 524"/>
         </g>
         <g fill="none" stroke="#d79958" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 16" opacity=".72">
-          <path d="M85 165c106 6 130 119 232 121 98 2 127-108 231-112 95-4 142 118 245 119 96 1 137-94 223-102"/>
-          <path d="M86 435c108 68 140 126 240 133 105 7 146-108 246-112 103-4 149 115 252 119 94 4 133-72 200-91"/>
+          <path d="M110 90C162 90 212 200 275 200S408 83 462 83S592 193 649 193S780 83 836 83S956 193 1001 193"/>
+          <path d="M110 414C164 414 214 538 275 538S406 407 462 407S602 538 660 538S790 407 847 407S952 474 1001 524"/>
+        </g>
+        <g opacity=".82">
+          <g transform="translate(188 133)"><circle r="21" fill="#ffd166" stroke="#173d42" stroke-width="4"/><path d="M-8 1c4 7 12 7 16 0" fill="none" stroke="#173d42" stroke-width="3" stroke-linecap="round"/><circle cx="-6" cy="-4" r="2.5" fill="#173d42"/><circle cx="6" cy="-4" r="2.5" fill="#173d42"/></g>
+          <g transform="translate(368 147)"><path d="M-28 4c5-16 20-25 36-17 11-9 28-1 27 17-8 13-53 13-63 0Z" fill="#ff9b55" stroke="#173d42" stroke-width="4"/><circle cx="-10" cy="-4" r="8" fill="#ffd166" stroke="#173d42" stroke-width="3"/></g>
+          <g transform="translate(548 133)"><path d="M-27 8c6-17 22-23 36-13 9-11 25-7 28 8 12 0 19 7 20 16H-27Z" fill="#fffdf7" stroke="#173d42" stroke-width="4"/><g stroke="#5fb4e8" stroke-width="3" stroke-linecap="round"><path d="M-15 22v9"/><path d="M2 23v10"/><path d="M18 22v9"/></g></g>
+          <g transform="translate(738 143)"><path d="M0 25V4" stroke="#173d42" stroke-width="5" stroke-linecap="round"/><circle cy="-10" r="23" fill="#ef9bb2" stroke="#173d42" stroke-width="4"/><circle cx="-10" cy="-16" r="9" fill="#ffd166"/><circle cx="11" cy="-5" r="8" fill="#9bd887"/></g>
+          <g transform="translate(918 143)"><path d="M-27 5 1-17l26 22-9 21H-17Z" fill="#6bbce8" stroke="#173d42" stroke-width="4" stroke-linejoin="round"/><path d="M-10 2h22M1-17v45" stroke="#fff8ea" stroke-width="3"/></g>
+          <g transform="translate(190 474)"><rect x="-29" y="-17" width="58" height="34" rx="10" fill="#ff8062" stroke="#173d42" stroke-width="4"/><circle cx="-13" cy="20" r="7" fill="#173d42"/><circle cx="14" cy="20" r="7" fill="#173d42"/><path d="M-12-8h24M0-8v15" stroke="#fff8ea" stroke-width="3"/></g>
+          <g transform="translate(370 474)"><circle r="22" fill="#fff8ea" stroke="#173d42" stroke-width="4"/><path d="M0-12v24M-12 0h24" stroke="#e15f65" stroke-width="8" stroke-linecap="round"/></g>
+          <g transform="translate(560 471)"><path d="M-28 16V-12h12v28M-6 16V-20h12v36M17 16V-9h12v25" fill="#fffdf7" stroke="#173d42" stroke-width="4"/><path d="M-30-3h62M-30 11h62" stroke="#b97a49" stroke-width="4" stroke-linecap="round"/></g>
+          <g transform="translate(754 474)"><path d="M-26-4c12-9 25-8 36 2 10-10 23-11 36-2v30c-13-8-26-7-36 2-11-9-24-10-36-2Z" fill="#fffdf7" stroke="#173d42" stroke-width="4"/><path d="M10-2v30" stroke="#173d42" stroke-width="3"/></g>
+          <g transform="translate(928 469)"><path d="M-24 10V-8l20-10v18M-4 10V-8l20-10v18" fill="none" stroke="#173d42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-26" cy="12" r="8" fill="#8b70d8" stroke="#173d42" stroke-width="3"/><circle cx="-6" cy="12" r="8" fill="#8b70d8" stroke="#173d42" stroke-width="3"/></g>
         </g>
         <g fill="#2f9277" opacity=".7">
           <path d="M53 541c8-29 28-42 56-36 5-28 39-38 60-16 24-8 44 8 42 32-36 26-102 34-158 20Z"/>
@@ -400,34 +412,7 @@
   }
 
   function postcardArt(unit) {
-    return `
-      <svg class="postcard-doodle" viewBox="0 0 560 330" aria-hidden="true">
-        <defs>
-          <linearGradient id="pc-${unit.id}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="${unit.accentSoft}"/>
-            <stop offset="1" stop-color="#fffaf0"/>
-          </linearGradient>
-        </defs>
-        <rect width="560" height="330" rx="28" fill="url(#pc-${unit.id})"/>
-        <circle cx="480" cy="54" r="84" fill="${unit.accent}" opacity=".12"/>
-        <circle cx="60" cy="292" r="104" fill="${unit.accent}" opacity=".1"/>
-        <path d="M18 254c68-59 132-53 190-17 66 41 132 41 211-1 45-24 83-28 123-11v90H18Z" fill="${unit.accent}" opacity=".11"/>
-        <path d="M25 82c90-48 146-12 214-7 83 6 123-45 214-36 39 4 63 20 81 42" fill="none" stroke="${unit.accent}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 10" opacity=".42"/>
-        <path d="M25 273c100-50 184-14 262-15 87-1 147-33 248 15" fill="none" stroke="${unit.accent}" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 11" opacity=".35"/>
-        <circle cx="162" cy="188" r="90" fill="#fffaf0" opacity=".74"/>
-        <circle cx="162" cy="188" r="76" fill="none" stroke="${unit.accent}" stroke-width="2.5" stroke-dasharray="4 8" opacity=".38"/>
-        <text x="162" y="228" text-anchor="middle" font-size="116">${unit.badge}</text>
-        <g transform="translate(447 62) rotate(8)">
-          <path d="M-43-47h86v88l-43-15-43 15Z" fill="#fffaf0" stroke="${unit.accent}" stroke-width="3" stroke-dasharray="4 5"/>
-          <text x="0" y="23" text-anchor="middle" font-size="48">${unit.stampReward.emoji}</text>
-        </g>
-        <g fill="${unit.accent}" opacity=".7">
-          <path d="M74 45c3 14 8 19 22 22-14 3-19 8-22 22-3-14-8-19-22-22 14-3 19-8 22-22Z"/>
-          <circle cx="506" cy="244" r="6"/><circle cx="482" cy="265" r="4"/><circle cx="72" cy="173" r="5"/>
-        </g>
-        <path d="M367 132c45-30 80-22 108 7 20 21 42 27 66 18-32 25-72 15-102-13-25-24-45-25-72-12Z" fill="#fffaf0" stroke="${unit.accent}" stroke-width="3" stroke-linejoin="round"/>
-        <path d="m370 132 63 31 42-24" fill="none" stroke="${unit.accent}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>`;
+    return window.SoundPostScenes.postcardArt(unit);
   }
 
   window.SoundPostIllustrations = {
@@ -436,6 +421,9 @@
     popo,
     heroScene,
     mapBackdrop,
-    postcardArt
+    postcardArt,
+    unitScene(unit, options) {
+      return window.SoundPostScenes.unitScene(unit, options);
+    }
   };
 })();

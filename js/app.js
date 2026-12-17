@@ -1141,6 +1141,7 @@
                 <span class="route-unit-chip" style="--chip:${recUnit.accent};--chip-soft:${recUnit.accentSoft}">${recUnit.badge} ${recUnit.volLabel} Unit ${recUnit.number}</span>
               </div>
               <p class="route-summary">${esc(recUnit.summary)}</p>
+              <div class="route-scene">${ART.unitScene(recUnit)}</div>
               <div class="route-sentence">
                 <span>本课核心声音</span>
                 <strong>${esc(recUnit.keySentence.en)}</strong>
@@ -1519,6 +1520,7 @@
               </div>
             </div>
             <div class="story-note">
+              <div class="story-illustration">${ART.unitScene(unit)}</div>
               <span class="story-sender">${unit.story.emoji} ${esc(unit.story.sender)}</span>
               <p>${esc(companionStory)}</p>
             </div>
@@ -2034,6 +2036,7 @@
               ${renderAudioButton(unit.keySentence.en, "和孩子一起听", { variant: "outline", icon: "volume" })}
               ${renderAudioButton(unit.keySentence.en, "慢一点", { slow: true, variant: "ghost", icon: "slow" })}
             </div>
+            <div class="parent-target-scene">${ART.unitScene(unit)}</div>
           </div>
           <div class="three-step-grid">
             ${parent.steps.map((step, index) => `<article class="three-step-card"><span>${["听", "等", "夸"][index]}</span><p>${esc(step)}</p></article>`).join("")}
@@ -2262,7 +2265,10 @@
       <div class="modal-card unit-modal" style="--accent:${unit.accent};--soft:${unit.accentSoft}" role="dialog" aria-modal="true" aria-labelledby="unit-modal-title">
         <button class="modal-close" type="button" data-action="close-modal" aria-label="关闭单元详情">${ART.icon("close", 22)}</button>
         <div class="unit-modal-hero">
-          <div class="unit-modal-badge">${unit.badge}</div>
+          <div class="unit-modal-scene">
+            ${ART.unitScene(unit)}
+            <span class="unit-modal-scene-badge">${unit.badge}</span>
+          </div>
           <div class="unit-modal-title">
             <span class="mini-label">${unit.volLabel} · Unit ${unit.number} · ${unit.station}</span>
             <h2 id="unit-modal-title">${unit.titleZh}</h2>

@@ -879,6 +879,7 @@ h3 {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(330px, 0.75fr);
   gap: 20px;
+  align-items: start;
 }
 
 .home-route-card,
@@ -5571,6 +5572,77 @@ body.reduce-motion *::after {
   transition-duration: 0.001ms !important;
 }
 
+.unit-scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.route-scene {
+  margin: 12px 0 14px;
+  aspect-ratio: 16 / 6.5;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  background: #dff5ef;
+  box-shadow: var(--shadow-sm);
+}
+
+.story-illustration {
+  margin-bottom: 11px;
+  aspect-ratio: 16 / 8.4;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: #dff5ef;
+  box-shadow: 0 7px 15px rgba(23, 61, 66, 0.09);
+}
+
+.parent-target-scene {
+  margin-top: 14px;
+  aspect-ratio: 16 / 6.2;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 28%, white);
+  border-radius: 18px;
+  background: var(--soft);
+  box-shadow: 0 8px 18px rgba(23, 61, 66, 0.09);
+}
+
+.unit-modal-scene {
+  position: relative;
+  width: 236px;
+  height: 148px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--accent) 35%, white);
+  border-radius: 24px;
+  background: var(--soft);
+  box-shadow: 0 14px 26px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.unit-modal-scene-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(23, 61, 66, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 253, 247, 0.94);
+  box-shadow: 0 6px 13px rgba(23, 61, 66, 0.16);
+  font-size: 25px;
+}
+
+.postcard-art-wrap .postcard-doodle,
+.postcard-mini-art .postcard-doodle,
+.finish-postcard-art .postcard-doodle {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1180px) {
@@ -6734,6 +6806,34 @@ body.reduce-motion *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .unit-modal-scene {
+    width: 200px;
+    height: 128px;
+  }
+}
+
+@media (max-width: 680px) {
+  .unit-modal-scene {
+    width: 100%;
+    height: 154px;
+    order: 3;
+  }
+
+  .unit-modal-scene-badge {
+    left: 9px;
+    bottom: 9px;
+  }
+
+  .route-scene {
+    aspect-ratio: 16 / 7.8;
+  }
+
+  .parent-target-scene {
+    aspect-ratio: 16 / 7.8;
   }
 }
 

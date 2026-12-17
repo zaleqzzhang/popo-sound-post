@@ -193,7 +193,7 @@
         { en: "wait", zh: "等待", emoji: "⏳" },
         { en: "later", zh: "之后", emoji: "🕒" }
       ],
-      listenWordIds: [0, 1, 2, 3, 4],
+      listenWordIds: [1, 2, 3, 4],
       pairs: [
         { q: "What's the weather like?", qZh: "天气怎么样？", a: "It's sunny.", aZh: "天气晴朗。" },
         { q: "What's the weather like in Shanghai?", qZh: "上海天气怎么样？", a: "It's rainy in Shanghai.", aZh: "上海下雨。" },
@@ -350,7 +350,7 @@
         need: "一阵大风吹过，阳光衣帽间的衣服都飞到了草地上！请听清天气和穿衣指令，帮店长把衣服送回衣架。"
       },
       words: [
-        { en: "clothes", zh: "衣服；衣物", emoji: "👕" },
+        { en: "clothes", zh: "衣服；衣物", emoji: "🧺" },
         { en: "shirt", zh: "衬衫", emoji: "👔" },
         { en: "skirt", zh: "半身裙", emoji: "👗" },
         { en: "coat", zh: "外套", emoji: "🧥" },
@@ -442,7 +442,7 @@
         { en: "card", zh: "贺卡", emoji: "💌" },
         { en: "Chinese New Year", zh: "春节", emoji: "🧧" }
       ],
-      listenWordIds: [0, 1, 2, 4, 5, 6, 7],
+      listenWordIds: [1, 2, 5, 6, 7],
       pairs: [
         { q: "Happy Chinese New Year!", qZh: "新春快乐！", a: "Happy Chinese New Year!", aZh: "新春快乐！" },
         { q: "Let's make paper-cuts!", qZh: "我们一起做剪纸吧！", a: "Good idea!", aZh: "好主意！" },

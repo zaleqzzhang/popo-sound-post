@@ -1,6 +1,6 @@
 # 声芽岛 · 啵啵的声音邮局
 
-一款把北京版小学二年级英语核心词句做成「声音邮差送信」的离线网页游戏。孩子可以自己听、拼、排句、开口和当小老师；家长打开就能看到今晚只陪 3 分钟的陪玩卡、学习小报和教材知识点地图。
+一款把**外研新交际英语（2024）二年级上、下册**核心词句做成「声音邮差送信」的离线网页游戏。孩子可以自己听、拼、排句、开口和当小老师；家长打开就能看到今晚只陪 3 分钟的陪玩卡、学习小报和教材知识点地图。
 
 不需要安装、注册或联网，没有广告、排行榜、生命值、倒计时和分数。所有插画、题目、语音与学习记录都在本机完成。
 
@@ -90,35 +90,35 @@ python3 -m http.server 4173
 
 ## 教材范围与知识点
 
-主线为**北京版（北京出版社）2024 年审定、2025—2026 学年启用的二年级上、下册新教材**，共 12 个主题单元。题目、角色、故事、题目表达与语音均为原创，没有复制教材页面或插图。
+主线为**外研社《新交际英语》（预备级，2024 版）二年级上、下册**，共 12 个主题单元：上册 6 个、下册 6 个。题目、角色、故事、题目表达与语音均为原创，没有复制教材页面或插图。
 
-北京各区、学校使用的英语教材版本可能不同；若孩子课本目录与下表不同，请以课本版权页和目录为准。本游戏是可替换内容数据的通用游戏框架，可在 `js/data.js` 中增删单元。
+外研社还有一年级起点《新标准英语》（旧版 Module 结构）、外研新启航、外研新交际其他地区版本等教材。若孩子课本目录与下表不同，请以课本版权页和目录为准。本游戏是可替换内容数据的通用游戏框架，可在 `js/data.js` 中增删单元。
 
 | 学期 | 单元 | 游戏邮区 | 核心语言 | 典型任务 |
 | --- | --- | --- | --- | --- |
-| 上册 | Unit 1 It's Time to Get Up | 晨光钟楼 | `What time is it? — It's seven o'clock.`；`It's time to ...` | 听整点、拼 `clock`、排 `It's time to go to school.`、演时间问答 |
-| 上册 | Unit 2 Ways to Go to School | 风铃车站 | `How do you go to school? — I go to school by bus. / I walk to school.` | 听交通方式、拼 `bike`、排出行句、借车站情景开口 |
-| 上册 | Unit 3 We Like Sports | 跃动草场 | `What sport do you like best? — I like basketball best.`；`I can ...` | 听运动、拼 `sport`、排喜好句、做小老师修正 `can jumps` |
-| 上册 | Unit 4 My Week | 七日日历街 | `What day is it today? — It's Friday.`；`I ... on Friday.` | 听星期、拼 `Friday`、排活动句、区分 `in / on` 星期搭配 |
-| 上册 | Unit 5 My Weekend | 周末邮乐场 | `What do you do on the weekend? — I read books on Sunday.` | 听周末活动、拼 `weekend`、排活动句、练 `on the weekend` |
-| 上册 | Unit 6 Animals Are Fun | 奇趣动物谷 | `What animal is this? — It's a white rabbit.`；`It has ...`；`It can ...` | 动物听辨、拼 `rabbit`、排外形句、修正 `It have` |
-| 下册 | Unit 1 Lovely Seasons | 四季风车坡 | `Which season do you like best? — I like spring best.`；`Spring is warm.` | 四季听辨、拼 `spring`、排雪地活动、表达季节喜好 |
-| 下册 | Unit 2 Weather | 云朵气象台 | `How's the weather? — It's rainy.`；`We need our raincoats.` | 天气听辨、拼 `sunny`、排穿衣句、完成天气播报 |
-| 下册 | Unit 3 Hello, Months! | 十二月小火车 | `Which month do you like? — I like May.`；`It is May now.`；`The flowers are blooming.` | 月份听辨、拍手拼 `Sep-tem-ber`、排花开的句子、修正月份大小写 |
-| 下册 | Unit 4 Happy Birthday! | 生日蛋糕广场 | `When is your birthday? — My birthday is in February.`；`Do you like cakes?` | 生日听辨、拼 `birthday`、排贺卡句、区分 `in / on` 月份搭配 |
-| 下册 | Unit 5 The Five Magic Words | 魔法礼貌镇 | `Can I have a banana? — Here you are.`；`Thank you! — You are welcome.`；`I'm sorry. — That's OK.` | 情境回应、拼 `please`、排请求句、修正感谢回应 |
-| 下册 | Unit 6 Ready to Help | 互助彩虹桥 | `Who can help me? — I can help you.`；`May I use your pen, please? — Sure. Here you are.` | 互助听辨、拼 `balloons`、排借物句、修正借物回应 |
+| 上册 | Unit 1 Feelings | 心情小剧场 | `How is she / he? — She / He is happy / tired.`；`It's a nice show!`；`It's time for dinner.` | 听情绪、拼 `happy`、排晚饭句、演表情问答 |
+| 上册 | Unit 2 Yummy, yummy food! | 美味野餐湾 | `What do you like? — I like bananas.`；`Do you like milk? — Yes, I do. / No, I don't.` | 食物听辨、拼 `milk`、排野餐句、表达喜好 |
+| 上册 | Unit 3 Weather | 云朵气象站 | `What's the weather like? — It's sunny.`；`It's rainy in Shanghai.`；`In Beijing, it's sunny.` | 天气听辨、拼 `sunny`、排城市天气句、修正问句漏词 |
+| 上册 | Unit 4 Seasons | 四季风车坡 | `What season is it? — It's spring.`；`I like autumn.`；`Do you like winter? — Yes, I do.` | 四季听辨、拼 `spring`、排做画句、修正 `It spring` |
+| 上册 | Unit 5 Clothes | 阳光衣帽间 | `Put on your coat.`；`It's a blue shirt.`；`I don't like black.` | 衣物听辨、拼 `shirt`、排穿衣指令、修正漏 `a` |
+| 上册 | Unit 6 Happy holiday! | 新春喜乐街 | `Happy Chinese New Year!`；`Let's make paper-cuts! — Good idea!`；`Let's eat jiaozi!` | 春节词听辨、拼 `lucky`、排红衣服句、修正 `Let's makes` |
+| 下册 | Unit 1 Go around | 环游车站 | `How do you go to school? — I go to school by bus.`；`I go to Sanya by plane.` | 交通听辨、拼 `train`、排上学句、修正 `by a plane` |
+| 下册 | Unit 2 Jobs | 职业小镇 | `What's your mother's job? — She is a doctor.`；`He is a driver.`；`Do you want to be a nurse?` | 职业听辨、拼 `nurse`、排家庭职业句、修正漏 `a` |
+| 下册 | Unit 3 On the farm | 青青农场 | `My grandpa has a farm.`；`We have some grass.`；`Can you help me? — Yes, I can.` | 农场听辨、拼 `sheep`、排农场句、修正 `grandpa have` |
+| 下册 | Unit 4 In class | 魔法教室 | `What classes do you have? — I have art and music.`；`I don't like PE.` | 课程听辨、拼 `music`、排课表句、修正 `don't likes` |
+| 下册 | Unit 5 Fun time | 才艺游乐场 | `What can you do? — I can sing.`；`She can dance.`；`I can play football well!` | 才艺听辨、拼 `dance`、排足球句、修正 `can dances` |
+| 下册 | Unit 6 My happy week | 七日计划站 | `What day is it today? — It's Thursday.`；`Let's play football on Friday!`；`Can I have some boxes? — Yes, you can.` | 星期听辨、拼 `Friday`、排周五计划、修正 `Let's draws` |
 
 ### 内容规模
 
-- 12 个单元，94 个词块，48 组核心问答。
+- 12 个单元，98 个词块，48 组核心问答。
 - 12 套五步任务，12 组小老师典型错误与解释。
-- 240 条本地英文音频，覆盖所有词块、问答、角色回应、纠错句与鼓励短句。
+- 255 条本地英文音频，覆盖所有词块、问答、角色回应、纠错句与鼓励短句。
 - 每个单元有 4 枚核心声音花瓣和 1 枚“小老师”满花星，共 48 枚核心花瓣 + 12 枚满花星。
 
 ### 语音说明
 
-公开同步资料没有提供独立的自然拼读目录，因此游戏把“拼读邮戳”明确定位为**字母、词块与音节节奏拓展**，不冒充教材逐页拼读清单。语音由 macOS 的 Samantha 英文语音生成，随项目保存在 `assets/audio/`，不依赖网络。
+游戏把“拼读邮戳”定位为**字母、词块与音节节奏拓展**，对应教材单元中的核心词和首字母语音意识，不冒充教材逐页拼读清单。语音由 macOS 的 Samantha 英文语音生成，随项目保存在 `assets/audio/`，不依赖网络。
 
 ## 学习与复习设计
 
@@ -132,7 +132,7 @@ python3 -m http.server 4173
 ## 隐私与安全
 
 - 无账号、无广告、无第三方字体/脚本/图片、无埋点、无网络请求。
-- 称呼、头像、设置、进度、日志与明信片记录只保存在当前浏览器的 `localStorage`，键为 `popo-sound-post:v1`。
+- 称呼、头像、设置、进度、日志与明信片记录只保存在当前浏览器的 `localStorage`，键为 `popo-sound-post:fltrp:v1`。
 - 录音需要用户主动点击；浏览器若允许，录音只在当前页面生成临时 `Blob`，不上传、不保存，切换任务或关闭页面即清除。
 - 导出 JSON 与打印均由本机完成；打印明信片不包含账号或设备信息。
 - 清空学习记录会保留称呼、头像和声音/动态设置。
@@ -146,10 +146,10 @@ popo-sound-post/
 ├── js/
 │   ├── data.js                # 12 个邮区、词句、活动、纠错与家长卡
 │   ├── illustrations.js       # 原创 SVG 主视觉、啵啵、地图、明信片与图标
-│   ├── audio-map.js           # 240 条英文文本到本地音频的映射
+│   ├── audio-map.js           # 255 条英文文本到本地音频的映射
 │   ├── audio.js               # 本地音频、语速、合成音效与降级朗读
 │   └── app.js                 # 状态、会话、五种玩法、收藏、家长中心与打印导出
-├── assets/audio/              # 240 条本地 MP3
+├── assets/audio/              # 255 条本地 MP3
 ├── screenshots/               # 桌面端与手机端实拍截图
 ├── 家长陪玩指南.md             # 可直接给家长使用的共学手册
 └── README.md
@@ -159,7 +159,7 @@ popo-sound-post/
 
 ## 验证记录
 
-- **内容校验**：12 个单元、94 个词块、48 组问答、240 条必需语音与 240 个本地音频文件全部一一对应；拼读块拼接结果、角色唯一正确答案、小老师唯一正确理由、家长卡字段均通过脚本校验。
+- **内容校验**：12 个单元、98 个词块、48 组问答、255 条必需语音与 255 个本地音频文件全部一一对应；拼读块拼接结果、角色唯一正确答案、小老师唯一正确理由、家长卡字段均通过脚本校验。
 - **真实浏览器流程**：使用 Chromium 内核验证首页 → 5 分钟送信 → 听音镜两段 → 拼读邮戳 → 句子小火车 → 开口喇叭 → 完成页 → 明信片 → 声音地图 → 收藏墙；另验证 15 分钟七站路线、小老师单练、家长验证、成长小报、教材地图、设置修改、音频播放与清空记录二次确认。
 - **响应式**：检查 1280×800 桌面视口与 390×844 手机视口；手机端覆盖首页、地图、单元任务单、闯关、中途退出确认和设置。
 - **进度与隐私**：刷新后进度保留；清空记录后保留称呼/头像/设置；本地音频可播放并在结束后恢复按钮状态。
@@ -167,7 +167,7 @@ popo-sound-post/
 
 ## 已知边界
 
-- 本游戏按公开可核对的北京版 2025—2026 新教材主题与核心语言点原创设计，不是出版社官方配套产品；不同区、学校可能使用其他版本。
+- 本游戏按公开可核对的外研新交际英语（2024）二年级上、下册单元主题、词表与核心语言点原创设计，不是出版社官方配套产品；外研社另有新标准一起、新启航等版本，请以孩子课本版权页和目录为准。
 - 游戏是练习与亲子共学工具，不替代学校系统教学，也不提供医疗、诊断或正式测评结论。
 - 麦克风录音依赖浏览器安全上下文与设备权限；不可用时可直接大声说并点“我说清楚啦”，不影响完成。
 - 本次自动化验证没有授予真实麦克风权限，已验证录音入口、自评送达与无权限降级；实际录音回放需要在浏览器中首次点击录音并授权。

@@ -5,529 +5,286 @@
       vol: "2A",
       volLabel: "二年级上册",
       number: 1,
-      englishTitle: "It's Time to Get Up",
-      titleZh: "起床啦，时间邮差",
-      station: "晨光钟楼",
-      badge: "⏰",
+      englishTitle: "Feelings",
+      titleZh: "我的表情会说话",
+      station: "心情小剧场",
+      badge: "🎭",
       accent: "#ff8062",
       accentSoft: "#fff0e9",
-      summary: "认识整点，说出不同时间该做的事。",
+      summary: "认识常见情绪，用 He / She is ... 说出心情。",
       story: {
-        sender: "爱打鸣的小闹钟",
-        emoji: "⏰",
-        need: "Baobao 今天差点睡过头！请你把时间和动作准确送进信里，帮它准时到校。"
+        sender: "戴表情面具的小演员",
+        emoji: "🎭",
+        need: "心情小剧场开演啦！演员们一会儿开心、一会儿生气，请你听清表情，把正确的心情台词送进信里。"
       },
       words: [
-        { en: "clock", zh: "时钟", emoji: "⏰" },
-        { en: "get up", zh: "起床", emoji: "🌅" },
-        { en: "go to school", zh: "去上学", emoji: "🎒" },
-        { en: "go home", zh: "回家", emoji: "🏠" },
-        { en: "go to bed", zh: "上床睡觉", emoji: "🛏️" },
-        { en: "early", zh: "早早地", emoji: "🌙" }
+        { en: "happy", zh: "高兴的", emoji: "😄" },
+        { en: "sad", zh: "伤心的", emoji: "😢" },
+        { en: "angry", zh: "生气的", emoji: "😠" },
+        { en: "tired", zh: "疲倦的", emoji: "😴" },
+        { en: "hungry", zh: "饥饿的", emoji: "🤤" },
+        { en: "fun", zh: "有趣的", emoji: "🎉" },
+        { en: "show", zh: "演出", emoji: "🎪" },
+        { en: "dinner", zh: "正餐；晚饭", emoji: "🍽️" }
       ],
       listenWordIds: [0, 1, 2, 3, 4],
       pairs: [
-        { q: "What time is it?", qZh: "现在几点了？", a: "It's seven o'clock.", aZh: "七点了。" },
-        { q: "When do you get up?", qZh: "你什么时候起床？", a: "It's time to get up.", aZh: "该起床了。" },
-        { q: "What time is it now?", qZh: "现在几点了？", a: "It's eight o'clock.", aZh: "八点了。" },
-        { q: "When do you go to bed?", qZh: "你什么时候睡觉？", a: "Please go to bed early.", aZh: "请早点睡觉。" }
+        { q: "How is she?", qZh: "她感觉怎么样？", a: "She is happy.", aZh: "她很开心。" },
+        { q: "How is he?", qZh: "他感觉怎么样？", a: "He is tired.", aZh: "他很累。" },
+        { q: "It's a nice show!", qZh: "这是一场精彩的演出！", a: "Yes, it's fun!", aZh: "是的，它很有趣！" },
+        { q: "It's six o'clock.", qZh: "六点了。", a: "It's time for dinner. I want an apple.", aZh: "该吃晚饭了。我想吃一个苹果。" }
       ],
-      listenSentence: { en: "It's seven o'clock.", zh: "七点了。" },
-      trainSentence: { en: "It's time to go to school.", zh: "该去上学了。" },
+      listenSentence: { en: "She is happy.", zh: "她很开心。" },
+      trainSentence: { en: "It's time for dinner.", zh: "该吃晚饭了。" },
       stamp: {
-        word: "clock",
-        zh: "时钟",
-        emoji: "⏰",
-        chunks: ["cl", "ock"],
-        tip: "先听 cl 的开头，再接上 ock，时钟就滴答走起来啦。"
+        word: "happy",
+        zh: "高兴的",
+        emoji: "😄",
+        chunks: ["hap", "py"],
+        tip: "hap 加上 py，两个声音连起来就是 happy。"
       },
       roleplay: {
-        scene: "清晨，小闹钟指着墙上的时钟问你。",
-        speaker: "小闹钟",
-        speakerEmoji: "⏰",
-        prompt: "What time is it?",
-        promptZh: "现在几点了？",
-        model: "It's seven o'clock.",
-        modelZh: "七点了。",
+        scene: "心情剧场里，小演员戴上了开心的表情面具。她感觉怎么样？",
+        speaker: "小演员",
+        speakerEmoji: "🎭",
+        prompt: "How is she?",
+        promptZh: "她感觉怎么样？",
+        model: "She is happy.",
+        modelZh: "她很开心。",
         options: [
-          { en: "It's seven o'clock.", zh: "七点了。", correct: true },
-          { en: "It's Monday.", zh: "星期一。", correct: false },
-          { en: "It's rainy.", zh: "下雨了。", correct: false }
+          { en: "She is happy.", zh: "她很开心。", correct: true },
+          { en: "He is hungry.", zh: "他很饿。", correct: false },
+          { en: "She is angry.", zh: "她很生气。", correct: false }
         ],
-        tip: "问时间，就用 It's + 数字 + o'clock 来回答。"
+        tip: "问 she 的心情，用 She is + 情绪词来回答。"
       },
       teach: {
-        wrong: "It's time to gets up.",
-        right: "It's time to get up.",
-        prompt: "啵啵把起床这句话说变形了，帮它修一修。",
+        wrong: "She happy.",
+        right: "She is happy.",
+        prompt: "啵啵把开心这句话说少了一个小词，帮它补回来。",
         reasons: [
-          { zh: "It's time to 后面用动词原形 get。", correct: true },
-          { zh: "起床这个词一定要加 s。", correct: false }
+          { zh: "She 后面要用 is，不能省略 be 动词。", correct: true },
+          { zh: "She happy 已经是完整句子。", correct: false }
         ]
       },
-      keySentence: { en: "It's seven o'clock. It's time to get up.", zh: "七点了，该起床了。" },
+      keySentence: { en: "How is she? — She is happy. It's a nice show!", zh: "她感觉怎么样？她很开心。这是一场精彩的演出！" },
       parent: {
-        target: "What time is it? — It's ... o'clock. / It's time to ...",
-        tonight: "把家里的钟拨到整点，家长问 What time is it?，孩子答出时间，再说一件这个时间要做的事。",
+        target: "How is she / he? — She / He is happy / sad / angry / tired / hungry.",
+        tonight: "一起做几个表情脸，轮流指一张问 How is she / he?，孩子用 She / He is ... 回答。",
         steps: [
-          "先一起听两遍，不急着翻译。",
-          "指着钟面问 What time is it?，等孩子 5 秒。",
-          "先肯定孩子听出的数字，再自然重复整句。"
+          "先一起做开心、难过、生气、疲倦、饥饿的表情。",
+          "家长指一张脸问 How is she / he?，等孩子 5 秒。",
+          "孩子说出情绪词后，再一起补成 She / He is ...。"
         ],
-        homeTask: "睡前说一次 It's time to go to bed.，明早说一次 It's time to get up.",
-        pitfall: "先不急着讲抽象语法，把 o'clock 和 It's time to 当成完整声音块听熟。",
-        question: "你今天最想在几点做什么事？试着用 It's time to ... 说一说。",
-        microTip: "孩子漏掉 o'clock 时，只补这一个词块，不要整句重来三遍。"
+        homeTask: "制作一个表情转盘，转到哪个表情就用英语说一句完整的话。",
+        pitfall: "不要说 She happy；先让孩子听熟 She is、He is 这些整体词块。",
+        question: "今天什么时候你觉得自己很开心？",
+        microTip: "孩子说出 happy 时，先肯定，再自然示范 She is happy.，不要求立刻重复。"
       },
-      stampReward: { emoji: "⏰", name: "晨光钟楼", subtitle: "准时送达" }
+      stampReward: { emoji: "🎭", name: "心情小剧场", subtitle: "表情小演员" }
     },
     {
       id: "u2",
       vol: "2A",
       volLabel: "二年级上册",
       number: 2,
-      englishTitle: "Ways to Go to School",
-      titleZh: "风铃车站出发",
-      station: "风铃车站",
-      badge: "🚌",
-      accent: "#5fb4e8",
-      accentSoft: "#eaf7ff",
-      summary: "询问上学方式，用 by bus / walk 说出路线。",
+      englishTitle: "Yummy, yummy food!",
+      titleZh: "湖边野餐开始啦",
+      station: "美味野餐湾",
+      badge: "🧺",
+      accent: "#ff9b55",
+      accentSoft: "#fff2e6",
+      summary: "认识常见食物，用 I like ... 表达喜好。",
       story: {
-        sender: "风铃车站的兔站长",
-        emoji: "🐇",
-        need: "校铃快响啦！兔站长需要你帮忙确认每个小伙伴怎么去学校，再把迟到的小象接上。"
+        sender: "准备湖边野餐的小松鼠",
+        emoji: "🐿️",
+        need: "湖边野餐要开始啦！可食物篮里少了苹果、面包和香蕉牛奶。请把食物名称和喜好准确送进信里。"
       },
       words: [
-        { en: "bus", zh: "公交车", emoji: "🚌" },
-        { en: "car", zh: "小汽车", emoji: "🚗" },
-        { en: "bike", zh: "自行车", emoji: "🚲" },
-        { en: "walk", zh: "步行", emoji: "🚶" },
-        { en: "late", zh: "迟到的", emoji: "⏳" },
-        { en: "help", zh: "帮助", emoji: "🤝" }
+        { en: "apple", zh: "苹果", emoji: "🍎" },
+        { en: "banana", zh: "香蕉", emoji: "🍌" },
+        { en: "rice", zh: "米饭", emoji: "🍚" },
+        { en: "noodles", zh: "面条", emoji: "🍜" },
+        { en: "milk", zh: "牛奶", emoji: "🥛" },
+        { en: "bread", zh: "面包", emoji: "🍞" },
+        { en: "cake", zh: "蛋糕", emoji: "🍰" },
+        { en: "ice cream", zh: "冰激凌", emoji: "🍦" }
       ],
-      listenWordIds: [0, 1, 2, 3],
+      listenWordIds: [0, 1, 2, 3, 4, 5, 6, 7],
       pairs: [
-        { q: "How do you go to school?", qZh: "你怎么去学校？", a: "I go to school by bus.", aZh: "我坐公交车去学校。" },
-        { q: "How do you go to school?", qZh: "你怎么去学校？", a: "I walk to school.", aZh: "我步行去学校。" },
-        { q: "What's wrong?", qZh: "怎么啦？", a: "I will be late.", aZh: "我要迟到了。" },
-        { q: "Can you help me?", qZh: "你能帮帮我吗？", a: "I can help you.", aZh: "我可以帮你。" }
+        { q: "What do you like?", qZh: "你喜欢什么？", a: "I like bananas.", aZh: "我喜欢香蕉。" },
+        { q: "Do you like milk?", qZh: "你喜欢牛奶吗？", a: "No, I don't. I love banana milk.", aZh: "不，我不喜欢。我爱香蕉牛奶。" },
+        { q: "What's this?", qZh: "这是什么？", a: "It's my banana.", aZh: "这是我的香蕉。" },
+        { q: "Let's eat our picnic by the lake!", qZh: "我们去湖边吃野餐吧！", a: "Yummy, yummy food!", aZh: "美味的食物！" }
       ],
-      listenSentence: { en: "I walk to school.", zh: "我步行去学校。" },
-      trainSentence: { en: "I go to school by bus.", zh: "我坐公交车去学校。" },
+      listenSentence: { en: "I like apples and bananas.", zh: "我喜欢苹果和香蕉。" },
+      trainSentence: { en: "Let's eat our picnic by the lake!", zh: "我们去湖边吃野餐吧！" },
       stamp: {
-        word: "bike",
-        zh: "自行车",
-        emoji: "🚲",
-        chunks: ["b", "ike"],
-        tip: "b 的轻音加上 ike，两个声音一合，自行车就出发。"
+        word: "milk",
+        zh: "牛奶",
+        emoji: "🥛",
+        chunks: ["m", "ilk"],
+        tip: "m 的轻音加上 ilk，牛奶的声音就出来啦。"
       },
       roleplay: {
-        scene: "兔站长在车站门口，想知道你每天怎么来上学。",
-        speaker: "兔站长",
-        speakerEmoji: "🐇",
-        prompt: "How do you go to school?",
-        promptZh: "你怎么去学校？",
-        model: "I walk to school.",
-        modelZh: "我步行去学校。",
+        scene: "小松鼠捧着水果篮问你最喜欢什么食物。",
+        speaker: "小松鼠",
+        speakerEmoji: "🐿️",
+        prompt: "What do you like?",
+        promptZh: "你喜欢什么？",
+        model: "I like bananas.",
+        modelZh: "我喜欢香蕉。",
         options: [
-          { en: "I walk to school.", zh: "我步行去学校。", correct: true },
-          { en: "It's seven o'clock.", zh: "七点了。", correct: false },
-          { en: "I will be late.", zh: "我要迟到了。", correct: false }
+          { en: "I like bananas.", zh: "我喜欢香蕉。", correct: true },
+          { en: "I like milk.", zh: "我喜欢牛奶。", correct: false },
+          { en: "I like rice.", zh: "我喜欢米饭。", correct: false }
         ],
-        tip: "问上学方式，要回答 by bus / by bike，步行则说 walk to school。"
+        tip: "问喜欢什么食物，用 I like + 食物回答。"
       },
       teach: {
-        wrong: "I go to school by walk.",
-        right: "I walk to school.",
-        prompt: "啵啵坐上了“步行车”？帮它换成自然的说法。",
+        wrong: "I likes bananas.",
+        right: "I like bananas.",
+        prompt: "啵啵说它喜欢香蕉，可动词多了一个小尾巴。",
         reasons: [
-          { zh: "走路直接用 walk to school，不需要 by。", correct: true },
-          { zh: "walk 前面一定要加 by。", correct: false }
+          { zh: "I 后面的动词用原形 like。", correct: true },
+          { zh: "I 后面的动词都要加 s。", correct: false }
         ]
       },
-      keySentence: { en: "How do you go to school? — I go to school by bus.", zh: "你怎么去学校？我坐公交车去学校。" },
+      keySentence: { en: "What do you like? — I like bananas. Let's eat our picnic by the lake!", zh: "你喜欢什么？我喜欢香蕉。我们去湖边野餐吧！" },
       parent: {
-        target: "How do you go to school? — I go to school by bus / I walk to school.",
-        tonight: "放学路上一起指认公交车、小汽车和自行车；到家后轮流问 How do you go to school?",
+        target: "What do you like? — I like ... / Do you like ...? — Yes, I do. / No, I don't.",
+        tonight: "打开冰箱或水果篮，让孩子挑两样食物，用 I like ... 和 Do you like ...? 和你对话。",
         steps: [
-          "先让孩子听一听，再说出听到的交通方式。",
-          "如果孩子卡住，只提示 by + 交通工具。",
-          "孩子说 walk 时，重点表扬整句节奏。"
+          "先指食物说一遍英文，不急着纠正。",
+          "问 Do you like ...?，等孩子点头或摇头后再选 Yes / No。",
+          "孩子答对后，请他完整说 Yes, I do. 或 No, I don't."
         ],
-        homeTask: "画一张从家到学校的小路线图，在每种交通方式旁说一个英文词。",
-        pitfall: "by walk 是二年级最常见的表达错误；遇到时直接示范 I walk to school.，不用反复纠正。",
-        question: "今天上学路上，你看到了哪些交通工具？",
-        microTip: "把 by bus、by bike、walk to school 当作词块来听，比单独背语法更自然。"
+        homeTask: "摆一次迷你野餐，让孩子给三样食物贴英文小标签。",
+        pitfall: "表达喜欢一类可数食物时，常用复数：I like apples / bananas / noodles。",
+        question: "如果去野餐，你最想带哪三样食物？",
+        microTip: "孩子只说 Yes / No 时，可以笑着接一句 Yes, I do.，再邀请他说完整。"
       },
-      stampReward: { emoji: "🚌", name: "风铃车站", subtitle: "准点出发" }
+      stampReward: { emoji: "🧺", name: "美味野餐湾", subtitle: "野餐小主人" }
     },
     {
       id: "u3",
       vol: "2A",
       volLabel: "二年级上册",
       number: 3,
-      englishTitle: "We Like Sports",
-      titleZh: "运动小达人",
-      station: "跃动草场",
-      badge: "🏀",
-      accent: "#47b781",
-      accentSoft: "#e9f9f0",
-      summary: "说出最喜欢的运动和会做的动作。",
+      englishTitle: "Weather",
+      titleZh: "今天天气我来播",
+      station: "云朵气象站",
+      badge: "🌦️",
+      accent: "#43aac5",
+      accentSoft: "#e9f8fc",
+      summary: "询问并描述天气，观察不同城市的天气。",
       story: {
-        sender: "爱比赛的袋鼠教练",
-        emoji: "🦘",
-        need: "草场运动会马上开始，可是比赛项目卡被风吹乱了。请把运动名称和能力口令准确送到赛场！"
+        sender: "戴云朵帽的天气播报员",
+        emoji: "☁️",
+        need: "今天的天气直播快开始啦！上海下雨、北京晴天，可天气卡片却混在一起。请把正确天气送进播报站。"
       },
       words: [
-        { en: "sport", zh: "运动", emoji: "🏃" },
-        { en: "basketball", zh: "篮球", emoji: "🏀" },
-        { en: "football", zh: "足球", emoji: "⚽" },
-        { en: "ping-pong", zh: "乒乓球", emoji: "🏓" },
-        { en: "jump rope", zh: "跳绳", emoji: "🪢" },
-        { en: "run fast", zh: "跑得快", emoji: "🏃‍➡️" },
-        { en: "jump high", zh: "跳得高", emoji: "🦘" }
+        { en: "weather", zh: "天气", emoji: "🌦️" },
+        { en: "sunny", zh: "阳光充足的", emoji: "☀️" },
+        { en: "rainy", zh: "多雨的", emoji: "🌧️" },
+        { en: "windy", zh: "多风的", emoji: "🌬️" },
+        { en: "snowy", zh: "多雪的", emoji: "🌨️" },
+        { en: "worry", zh: "担心", emoji: "😟" },
+        { en: "wait", zh: "等待", emoji: "⏳" },
+        { en: "later", zh: "之后", emoji: "🕒" }
       ],
-      listenWordIds: [1, 2, 3, 4, 5, 6],
+      listenWordIds: [0, 1, 2, 3, 4],
       pairs: [
-        { q: "What sport do you like best?", qZh: "你最喜欢什么运动？", a: "I like basketball best.", aZh: "我最喜欢篮球。" },
-        { q: "Can you jump high?", qZh: "你能跳得高吗？", a: "I can jump high.", aZh: "我能跳得高。" },
-        { q: "Can you run fast?", qZh: "你能跑得快吗？", a: "I can't run fast.", aZh: "我不能跑得快。" },
-        { q: "Let's play together!", qZh: "我们一起玩吧！", a: "Sports are fun.", aZh: "运动真有趣。" }
+        { q: "What's the weather like?", qZh: "天气怎么样？", a: "It's sunny.", aZh: "天气晴朗。" },
+        { q: "What's the weather like in Shanghai?", qZh: "上海天气怎么样？", a: "It's rainy in Shanghai.", aZh: "上海下雨。" },
+        { q: "What's the weather like in Beijing?", qZh: "北京天气怎么样？", a: "In Beijing, it's sunny.", aZh: "北京天气晴朗。" },
+        { q: "Don't worry.", qZh: "别担心。", a: "OK. Let's wait.", aZh: "好的，我们等一等吧。" }
       ],
-      listenSentence: { en: "I can jump high.", zh: "我能跳得高。" },
-      trainSentence: { en: "I like basketball best.", zh: "我最喜欢篮球。" },
+      listenSentence: { en: "It's rainy in Shanghai.", zh: "上海下雨。" },
+      trainSentence: { en: "In Beijing, it's sunny.", zh: "北京天气晴朗。" },
       stamp: {
-        word: "sport",
-        zh: "运动",
-        emoji: "🏃",
-        chunks: ["sp", "ort"],
-        tip: "先把 sp 连在一起，再合上 ort，就是 sport。"
+        word: "sunny",
+        zh: "阳光充足的",
+        emoji: "☀️",
+        chunks: ["sun", "ny"],
+        tip: "sun 后面加上 y 的轻音，sun + ny 就是 sunny。"
       },
       roleplay: {
-        scene: "袋鼠教练举着麦克风，采访你最喜欢的运动。",
-        speaker: "袋鼠教练",
-        speakerEmoji: "🦘",
-        prompt: "What sport do you like best?",
-        promptZh: "你最喜欢什么运动？",
-        model: "I like basketball best.",
-        modelZh: "我最喜欢篮球。",
+        scene: "播报员指着窗外的大太阳，想请你播报今天的天气。",
+        speaker: "天气播报员",
+        speakerEmoji: "☁️",
+        prompt: "What's the weather like?",
+        promptZh: "天气怎么样？",
+        model: "It's sunny.",
+        modelZh: "天气晴朗。",
         options: [
-          { en: "I like basketball best.", zh: "我最喜欢篮球。", correct: true },
-          { en: "I like spring best.", zh: "我最喜欢春天。", correct: false },
-          { en: "I can swim.", zh: "我会游泳。", correct: false }
+          { en: "It's sunny.", zh: "天气晴朗。", correct: true },
+          { en: "It's snowy.", zh: "正在下雪。", correct: false },
+          { en: "I like apples.", zh: "我喜欢苹果。", correct: false }
         ],
-        tip: "问最喜欢的运动，回答 I like + 运动 + best。"
+        tip: "描述天气用 It's + 天气词。"
       },
       teach: {
-        wrong: "I can jumps high.",
-        right: "I can jump high.",
-        prompt: "啵啵一紧张，把 jump 多加了尾巴。请小教练修一修。",
+        wrong: "What's weather like?",
+        right: "What's the weather like?",
+        prompt: "啵啵把天气问句漏掉了一个小词，帮它补回来。",
         reasons: [
-          { zh: "can 后面的动词保持原形，用 jump。", correct: true },
-          { zh: "I 后面的动词都要加 s。", correct: false }
+          { zh: "weather 前面要加 the。", correct: true },
+          { zh: "weather 前面不能加 the。", correct: false }
         ]
       },
-      keySentence: { en: "What sport do you like best? — I like basketball best.", zh: "你最喜欢什么运动？我最喜欢篮球。" },
+      keySentence: { en: "What's the weather like? — It's sunny. / It's rainy in Shanghai.", zh: "天气怎么样？天气晴朗。上海下雨。" },
       parent: {
-        target: "What sport do you like best? — I like ... best. / I can ...",
-        tonight: "在客厅做三个动作：跳高、快跑、接球；每做一个动作，就一起说一句 I can ...",
+        target: "What's the weather like? — It's sunny / rainy / windy / snowy. / In ..., it's ...",
+        tonight: "早晨一起看窗外，问 What's the weather like?，孩子用 It's ... 播报天气。",
         steps: [
-          "家长先示范一个动作和一个短句。",
-          "换孩子边做边说，不追求一次发音完美。",
-          "把 can 后面的动词读清楚，尤其是 jump、run、catch。"
+          "先一起看看天空、树木和地面。",
+          "家长问 What's the weather like?，等孩子说出天气词。",
+          "再一起补成 It's sunny / rainy / windy / snowy."
         ],
-        homeTask: "设计一个家庭迷你运动会，让孩子给每个项目贴英文名字。",
-        pitfall: "球类运动常搭配 play，但本单元重点是 like ... best 和 can + 动词原形，不要一次塞入太多语法。",
-        question: "你最喜欢哪一个运动？为什么？",
-        microTip: "孩子说 I can jumps high 时，回示范 I can jump high.，让孩子跟说原句即可。"
+        homeTask: "做一张一周天气海报，每天画一个天气图标并说一句。",
+        pitfall: "问天气不能漏掉 the 和 like；回答用 It's，不要只说 sunny。",
+        question: "今天适合出去玩吗？为什么？",
+        microTip: "把 What's the weather like? 当成完整问句来听，不必逐词翻译。"
       },
-      stampReward: { emoji: "🏀", name: "跃动草场", subtitle: "活力满格" }
+      stampReward: { emoji: "🌦️", name: "云朵气象站", subtitle: "天气小主播" }
     },
     {
       id: "u4",
       vol: "2A",
       volLabel: "二年级上册",
       number: 4,
-      englishTitle: "My Week",
-      titleZh: "Builder 的一周",
-      station: "七日日历街",
-      badge: "📅",
-      accent: "#f0ad3d",
-      accentSoft: "#fff7df",
-      summary: "认识星期，安排每天做的事情。",
-      story: {
-        sender: "日历街的小狗 Builder",
-        emoji: "🐶",
-        need: "Builder 的一周故事被风吹散了！星期一领到小狗，星期二画房子，请把每天的故事送回正确日历。"
-      },
-      words: [
-        { en: "Monday", zh: "星期一", emoji: "1️⃣" },
-        { en: "Tuesday", zh: "星期二", emoji: "2️⃣" },
-        { en: "Wednesday", zh: "星期三", emoji: "3️⃣" },
-        { en: "Thursday", zh: "星期四", emoji: "4️⃣" },
-        { en: "Friday", zh: "星期五", emoji: "5️⃣" },
-        { en: "Saturday", zh: "星期六", emoji: "6️⃣" },
-        { en: "Sunday", zh: "星期日", emoji: "7️⃣" },
-        { en: "paint", zh: "涂色；刷漆", emoji: "🖌️" }
-      ],
-      listenWordIds: [0, 1, 2, 4, 7],
-      pairs: [
-        { q: "What day is it today?", qZh: "今天星期几？", a: "It's Friday.", aZh: "今天星期五。" },
-        { q: "What do you do on Friday?", qZh: "星期五你做什么？", a: "I play football on Friday.", aZh: "我星期五踢足球。" },
-        { q: "What do you do on Monday?", qZh: "星期一你做什么？", a: "I get a little dog on Monday.", aZh: "我星期一得到一只小狗。" },
-        { q: "What do you do on Tuesday?", qZh: "星期二你做什么？", a: "I draw a house on Tuesday.", aZh: "我星期二画一座房子。" }
-      ],
-      listenSentence: { en: "I play football on Friday.", zh: "我星期五踢足球。" },
-      trainSentence: { en: "I play football on Friday.", zh: "我星期五踢足球。" },
-      stamp: {
-        word: "Friday",
-        zh: "星期五",
-        emoji: "5️⃣",
-        chunks: ["Fri", "day"],
-        tip: "很多星期词都以 day 结尾，Fri + day 就是 Friday。"
-      },
-      roleplay: {
-        scene: "日历街的邮筒问今天星期几，请你看看日历回答。",
-        speaker: "日历邮筒",
-        speakerEmoji: "📮",
-        prompt: "What day is it today?",
-        promptZh: "今天星期几？",
-        model: "It's Friday.",
-        modelZh: "今天星期五。",
-        options: [
-          { en: "It's Friday.", zh: "今天星期五。", correct: true },
-          { en: "It's seven o'clock.", zh: "七点了。", correct: false },
-          { en: "It's sunny.", zh: "天气晴朗。", correct: false }
-        ],
-        tip: "问星期几，回答 It's + 星期。"
-      },
-      teach: {
-        wrong: "I play football in Friday.",
-        right: "I play football on Friday.",
-        prompt: "啵啵把星期五前面的小词用错了，帮它换回来。",
-        reasons: [
-          { zh: "具体的星期前用 on，on Friday。", correct: true },
-          { zh: "所有星期前面都用 in。", correct: false }
-        ]
-      },
-      keySentence: { en: "What day is it today? — It's Friday.", zh: "今天星期几？今天星期五。" },
-      parent: {
-        target: "What day is it today? — It's ... / I ... on ...",
-        tonight: "在家庭日历上圈出今天，再请孩子说一句今天或星期五做的事。",
-        steps: [
-          "家长指日历问 What day is it today?。",
-          "孩子说出星期后，再追问 What do you do on ...?",
-          "把 on 和星期连在一起听，弱化抽象规则。"
-        ],
-        homeTask: "一起把一周七天写成小火车车厢，每天睡前说一次 It's ... today.",
-        pitfall: "Tuesday 和 Thursday、Wednesday 的读音容易混，先用日历顺序帮孩子建立整体印象。",
-        question: "这一周里，哪一天你最期待？为什么？",
-        microTip: "星期词首字母都要大写；写卡片时顺手提醒一次就够了。"
-      },
-      stampReward: { emoji: "📅", name: "七日日历街", subtitle: "一周好计划" }
-    },
-    {
-      id: "u5",
-      vol: "2A",
-      volLabel: "二年级上册",
-      number: 5,
-      englishTitle: "My Weekend",
-      titleZh: "松鼠奶奶的生日",
-      station: "周末邮乐场",
-      badge: "🎈",
-      accent: "#ff9b55",
-      accentSoft: "#fff2e6",
-      summary: "聊聊周末做什么，学会安排家庭小事。",
-      story: {
-        sender: "准备生日惊喜的松鼠一家",
-        emoji: "🐿️",
-        need: "松鼠奶奶的生日就在周末！请大家把读书、打扫、做卡片和煮面这些任务准确送到周末邮乐场。"
-      },
-      words: [
-        { en: "weekend", zh: "周末", emoji: "🎪" },
-        { en: "Saturday", zh: "星期六", emoji: "6️⃣" },
-        { en: "Sunday", zh: "星期日", emoji: "7️⃣" },
-        { en: "read books", zh: "读书", emoji: "📚" },
-        { en: "clean my room", zh: "整理房间", emoji: "🧹" },
-        { en: "make a card", zh: "做一张卡片", emoji: "💌" },
-        { en: "cook noodles", zh: "煮面条", emoji: "🍜" }
-      ],
-      listenWordIds: [3, 4, 5, 6],
-      pairs: [
-        { q: "What do you do on the weekend?", qZh: "你周末做什么？", a: "I read books on Sunday.", aZh: "我星期日读书。" },
-        { q: "What do you do on Saturday?", qZh: "你星期六做什么？", a: "I clean my room on Saturday.", aZh: "我星期六整理房间。" },
-        { q: "What do you do for Grandma?", qZh: "你为奶奶做什么？", a: "I make a card.", aZh: "我做一张卡片。" },
-        { q: "What do you do on Sunday?", qZh: "你星期日做什么？", a: "I cook noodles on Sunday.", aZh: "我星期日煮面条。" }
-      ],
-      listenSentence: { en: "I clean my room on Saturday.", zh: "我星期六整理房间。" },
-      trainSentence: { en: "I read books on Sunday.", zh: "我星期日读书。" },
-      stamp: {
-        word: "weekend",
-        zh: "周末",
-        emoji: "🎪",
-        chunks: ["week", "end"],
-        tip: "week 是一周，end 是末尾；一周的末尾就是 weekend。"
-      },
-      roleplay: {
-        scene: "松鼠奶奶笑眯眯地问你周末最喜欢做什么。",
-        speaker: "松鼠奶奶",
-        speakerEmoji: "🐿️",
-        prompt: "What do you do on the weekend?",
-        promptZh: "你周末做什么？",
-        model: "I read books on Sunday.",
-        modelZh: "我星期日读书。",
-        options: [
-          { en: "I read books on Sunday.", zh: "我星期日读书。", correct: true },
-          { en: "I go to school by bus.", zh: "我坐公交车去学校。", correct: false },
-          { en: "I'm eight.", zh: "我八岁。", correct: false }
-        ],
-        tip: "回答周末活动，说清动作和星期：I + 活动 + on + 星期。"
-      },
-      teach: {
-        wrong: "What do you do in the weekend?",
-        right: "What do you do on the weekend?",
-        prompt: "啵啵把“在周末”的小词说错了，请你当语法小邮差。",
-        reasons: [
-          { zh: "周末固定搭配 on the weekend。", correct: true },
-          { zh: "weekend 前面只能用 in。", correct: false }
-        ]
-      },
-      keySentence: { en: "What do you do on the weekend? — I read books on Sunday.", zh: "你周末做什么？我星期日读书。" },
-      parent: {
-        target: "What do you do on the weekend? — I ... on Saturday / Sunday.",
-        tonight: "周末真的和孩子做一件小事，再请他用英语说出 I ... on Saturday/Sunday。",
-        steps: [
-          "先听孩子说，不急着纠正每个音。",
-          "帮孩子把动作和星期说清楚。",
-          "做完事情后，再回头说一遍完整的句子。"
-        ],
-        homeTask: "做一张周末小计划卡，只写两件事，并给每件事配一幅小画。",
-        pitfall: "on the weekend、on Saturday 是固定搭配；不要只背规则，放进真实周末计划里反复说。",
-        question: "这个周末，你最想和谁一起做什么？",
-        microTip: "孩子能说出动作就值得肯定，星期和 on 可以下一次再补完整。"
-      },
-      stampReward: { emoji: "🎈", name: "周末邮乐场", subtitle: "快乐有计划" }
-    },
-    {
-      id: "u6",
-      vol: "2A",
-      volLabel: "二年级上册",
-      number: 6,
-      englishTitle: "Animals Are Fun",
-      titleZh: "动物侦探社",
-      station: "奇趣动物谷",
-      badge: "🐒",
-      accent: "#8b70d8",
-      accentSoft: "#f2edff",
-      summary: "观察动物外形和能力，玩一场动物侦探游戏。",
-      story: {
-        sender: "爱出谜语的猴子侦探",
-        emoji: "🐒",
-        need: "动物谷的选手卡全混在一起了！请根据长耳朵、强壮的腿和快跑、游泳本领，把每张卡送回主人手里。"
-      },
-      words: [
-        { en: "monkey", zh: "猴子", emoji: "🐒" },
-        { en: "rabbit", zh: "兔子", emoji: "🐰" },
-        { en: "duck", zh: "鸭子", emoji: "🦆" },
-        { en: "tiger", zh: "老虎", emoji: "🐯" },
-        { en: "elephant", zh: "大象", emoji: "🐘" },
-        { en: "climb high", zh: "爬得高", emoji: "🧗" },
-        { en: "run fast", zh: "跑得快", emoji: "🐆" },
-        { en: "swim fast", zh: "游得快", emoji: "🐬" }
-      ],
-      listenWordIds: [0, 1, 2, 3, 4],
-      pairs: [
-        { q: "What animal is this?", qZh: "这是什么动物？", a: "It's a white rabbit.", aZh: "它是一只白兔。" },
-        { q: "What does it have?", qZh: "它有什么？", a: "It has two long ears.", aZh: "它有两只长耳朵。" },
-        { q: "Can it run fast?", qZh: "它能跑得快吗？", a: "It can run fast.", aZh: "它能跑得快。" },
-        { q: "What can the monkey do?", qZh: "猴子会做什么？", a: "It can climb high.", aZh: "它能爬得很高。" }
-      ],
-      listenSentence: { en: "It can run fast.", zh: "它能跑得快。" },
-      trainSentence: { en: "It has two long ears.", zh: "它有两只长耳朵。" },
-      stamp: {
-        word: "rabbit",
-        zh: "兔子",
-        emoji: "🐰",
-        chunks: ["rab", "bit"],
-        tip: "rab 加 bit，两个声音连起来，就是蹦蹦跳跳的 rabbit。"
-      },
-      roleplay: {
-        scene: "动物侦探指向一只白兔，请你用完整句子回答。",
-        speaker: "猴子侦探",
-        speakerEmoji: "🐒",
-        prompt: "What animal is this?",
-        promptZh: "这是什么动物？",
-        model: "It's a white rabbit.",
-        modelZh: "它是一只白兔。",
-        options: [
-          { en: "It's a white rabbit.", zh: "它是一只白兔。", correct: true },
-          { en: "It's a yellow duck.", zh: "它是一只黄鸭。", correct: false },
-          { en: "It's a monkey.", zh: "它是一只猴子。", correct: false }
-        ],
-        tip: "回答动物是什么，用 It's a + 颜色 + 动物。"
-      },
-      teach: {
-        wrong: "It have long ears.",
-        right: "It has long ears.",
-        prompt: "啵啵把“它有”说错啦，帮它把句子送回正确轨道。",
-        reasons: [
-          { zh: "it 是第三人称单数，要用 has。", correct: true },
-          { zh: "have 和 has 在任何句子里都一样。", correct: false }
-        ]
-      },
-      keySentence: { en: "What animal is this? — It's a white rabbit. It has two long ears.", zh: "这是什么动物？它是一只白兔，有两只长耳朵。" },
-      parent: {
-        target: "What animal is this? — It's a ... / It has ... / It can ...",
-        tonight: "玩动物猜谜：家长说 It has long ears. It can run fast.，孩子猜动物，再互换角色。",
-        steps: [
-          "先描述一个最明显的特征，不直接说答案。",
-          "孩子猜出后，请他说一句 It's a ...。",
-          "再一起加上 It has ... 或 It can ...。"
-        ],
-        homeTask: "用家里的玩偶或动物卡，做三张“外形 + 本领”小档案。",
-        pitfall: "It have 是孩子很常见的错误；不贴标签，直接示范 It has，让孩子跟说一遍。",
-        question: "如果让你养一种动物，你会选什么？它有什么本领？",
-        microTip: "先让孩子听懂描述，再鼓励他说；能说出 It's a rabbit 已经很棒。"
-      },
-      stampReward: { emoji: "🐒", name: "奇趣动物谷", subtitle: "观察小侦探" }
-    },
-    {
-      id: "u7",
-      vol: "2B",
-      volLabel: "二年级下册",
-      number: 7,
-      englishTitle: "Lovely Seasons",
-      titleZh: "风车奶奶的明信片",
+      englishTitle: "Seasons",
+      titleZh: "风车奶奶的四季画",
       station: "四季风车坡",
       badge: "🌈",
       accent: "#ef7e9c",
       accentSoft: "#fff0f4",
-      summary: "感受四季天气，表达最喜欢的季节和活动。",
+      summary: "认识四季，描述季节并表达喜欢的季节。",
       story: {
-        sender: "转个不停的风车奶奶",
+        sender: "转不停的风车奶奶",
         emoji: "🧚",
-        need: "春风、夏雨、秋叶和冬雪把季节明信片吹散了。请听清天气和活动，把四季重新送回风车坡。"
+        need: "四季风车转呀转，春花、夏阳、秋叶、冬帽被风吹散了。请听清季节，把四季重新送回风车坡。"
       },
       words: [
+        { en: "season", zh: "季节", emoji: "🍃" },
         { en: "spring", zh: "春天", emoji: "🌸" },
         { en: "summer", zh: "夏天", emoji: "🏖️" },
         { en: "autumn", zh: "秋天", emoji: "🍂" },
         { en: "winter", zh: "冬天", emoji: "❄️" },
-        { en: "warm", zh: "温暖的", emoji: "🌤️" },
-        { en: "hot", zh: "炎热的", emoji: "🔥" },
-        { en: "cool", zh: "凉爽的", emoji: "🍃" },
-        { en: "cold", zh: "寒冷的", emoji: "🧊" }
+        { en: "year", zh: "年", emoji: "📆" },
+        { en: "make", zh: "制作", emoji: "🛠️" },
+        { en: "hat", zh: "帽子", emoji: "🧢" }
       ],
-      listenWordIds: [0, 1, 2, 3],
+      listenWordIds: [1, 2, 3, 4],
       pairs: [
-        { q: "Which season do you like best?", qZh: "你最喜欢哪个季节？", a: "I like spring best.", aZh: "我最喜欢春天。" },
-        { q: "What's spring like?", qZh: "春天怎么样？", a: "Spring is warm.", aZh: "春天很温暖。" },
-        { q: "What do you do in winter?", qZh: "冬天你做什么？", a: "We play in the snow.", aZh: "我们在雪地里玩。" },
-        { q: "What do you see in spring?", qZh: "春天你看到什么？", a: "We see flowers bloom.", aZh: "我们看到花儿开放。" }
+        { q: "What season is it?", qZh: "现在是什么季节？", a: "It's spring.", aZh: "现在是春天。" },
+        { q: "Do you like winter?", qZh: "你喜欢冬天吗？", a: "Yes, I do.", aZh: "是的，我喜欢。" },
+        { q: "What season do you like?", qZh: "你喜欢哪个季节？", a: "I like autumn.", aZh: "我喜欢秋天。" },
+        { q: "Let's make some pictures!", qZh: "我们来做几张画吧！", a: "OK!", aZh: "好的！" }
       ],
-      listenSentence: { en: "Spring is warm.", zh: "春天很温暖。" },
-      trainSentence: { en: "We play in the snow.", zh: "我们在雪地里玩。" },
+      listenSentence: { en: "It's autumn.", zh: "现在是秋天。" },
+      trainSentence: { en: "Let's make some pictures!", zh: "我们来做几张画吧！" },
       stamp: {
         word: "spring",
         zh: "春天",
@@ -536,463 +293,710 @@
         tip: "把 spr 轻轻连在一起，再接 ing，春天的声音就冒芽了。"
       },
       roleplay: {
-        scene: "风车奶奶坐在开满花的山坡上，问你喜欢哪个季节。",
+        scene: "风车奶奶指着飘着雪花的窗外，问你喜欢冬天吗。",
         speaker: "风车奶奶",
         speakerEmoji: "🧚",
-        prompt: "Which season do you like best?",
-        promptZh: "你最喜欢哪个季节？",
-        model: "I like spring best.",
-        modelZh: "我最喜欢春天。",
+        prompt: "Do you like winter?",
+        promptZh: "你喜欢冬天吗？",
+        model: "Yes, I do.",
+        modelZh: "是的，我喜欢。",
         options: [
-          { en: "I like spring best.", zh: "我最喜欢春天。", correct: true },
-          { en: "I like Monday best.", zh: "我最喜欢星期一。", correct: false },
-          { en: "It's warm today.", zh: "今天很暖和。", correct: false }
+          { en: "Yes, I do.", zh: "是的，我喜欢。", correct: true },
+          { en: "It's winter.", zh: "现在是冬天。", correct: false },
+          { en: "I like spring.", zh: "我喜欢春天。", correct: false }
         ],
-        tip: "问最喜欢的季节，用 I like + 季节 + best 回答。"
+        tip: "Do you like ...? 的肯定回答是 Yes, I do."
       },
       teach: {
-        wrong: "We play on the snow.",
-        right: "We play in the snow.",
-        prompt: "啵啵站到了雪地外面？帮它找到正确的“在雪地里”。",
+        wrong: "It spring.",
+        right: "It's spring.",
+        prompt: "啵啵把春天的句子少说了一个小声音，帮它补完整。",
         reasons: [
-          { zh: "在雪地里用 in the snow。", correct: true },
-          { zh: "snow 前面只能用 on。", correct: false }
+          { zh: "It's 不能省略 is。", correct: true },
+          { zh: "季节前面不用 It's。", correct: false }
         ]
       },
-      keySentence: { en: "Which season do you like best? — I like spring best. Spring is warm.", zh: "你最喜欢哪个季节？我最喜欢春天，春天很温暖。" },
+      keySentence: { en: "It's spring. I like spring. Do you like winter? — Yes, I do.", zh: "现在是春天，我喜欢春天。你喜欢冬天吗？是的，我喜欢。" },
       parent: {
-        target: "Which season do you like best? — I like ... best. / ... is warm / hot / cool / cold.",
-        tonight: "翻出四季衣服或照片，一起选出最喜欢的季节，再说一句天气和活动。",
+        target: "What season is it? — It's spring / summer / autumn / winter. / I like ... / Do you like ...? — Yes, I do.",
+        tonight: "看窗外或四季照片，轮流问 What season is it? 和 Do you like ...?。",
         steps: [
-          "先问 Which season do you like best?。",
-          "孩子说出季节后，再追问天气 warm / hot / cool / cold。",
-          "最后一起说一个季节活动，如 We play in the snow."
+          "先看花、太阳、落叶或雪花，猜一猜季节。",
+          "家长问 What season is it?，孩子用 It's ... 回答。",
+          "再问 Do you like ...?，鼓励孩子说 Yes, I do. 或 No, I don't."
         ],
-        homeTask: "在窗边观察一棵树，分别说说四季里它可能是什么样子。",
-        pitfall: "季节 + 天气 + 活动要连成一段真实表达，不必只背孤立单词。",
-        question: "你最喜欢哪个季节？为什么？",
-        microTip: "孩子说 I like spring. 时，可以追问 best，让表达更贴近单元目标。"
+        homeTask: "做一个四季小窗，给四个季节画上代表物，再用英文说名称。",
+        pitfall: "注意区分 It's spring.（现在是什么季节）和 I like spring.（我喜欢春天）。",
+        question: "你最喜欢哪个季节？那个季节可以做什么？",
+        microTip: "四季词较短，可以配合手指或季节卡快速指认，不要求一次背完。"
       },
-      stampReward: { emoji: "🌈", name: "四季风车坡", subtitle: "四季观察家" }
+      stampReward: { emoji: "🌈", name: "四季风车坡", subtitle: "四季收藏家" }
+    },
+    {
+      id: "u5",
+      vol: "2A",
+      volLabel: "二年级上册",
+      number: 5,
+      englishTitle: "Clothes",
+      titleZh: "今天穿什么",
+      station: "阳光衣帽间",
+      badge: "👕",
+      accent: "#f0ad3d",
+      accentSoft: "#fff7df",
+      summary: "认识衣物，听懂穿衣指令并表达喜好。",
+      story: {
+        sender: "爱晒衣服的衣帽店长",
+        emoji: "🧺",
+        need: "一阵大风吹过，阳光衣帽间的衣服都飞到了草地上！请听清天气和穿衣指令，帮店长把衣服送回衣架。"
+      },
+      words: [
+        { en: "clothes", zh: "衣服；衣物", emoji: "👕" },
+        { en: "shirt", zh: "衬衫", emoji: "👔" },
+        { en: "skirt", zh: "半身裙", emoji: "👗" },
+        { en: "coat", zh: "外套", emoji: "🧥" },
+        { en: "shoes", zh: "鞋", emoji: "👟" },
+        { en: "hat", zh: "帽子", emoji: "🧢" },
+        { en: "put on", zh: "穿上；戴上", emoji: "🪄" },
+        { en: "favourite", zh: "最喜欢的", emoji: "⭐" }
+      ],
+      listenWordIds: [0, 1, 2, 3, 4, 5],
+      pairs: [
+        { q: "Put on your coat.", qZh: "穿上你的外套。", a: "OK.", aZh: "好的。" },
+        { q: "Put on your shoes, Jeff.", qZh: "Jeff，穿上你的鞋。", a: "OK, Mum.", aZh: "好的，妈妈。" },
+        { q: "What's this?", qZh: "这是什么？", a: "It's a blue shirt.", aZh: "这是一件蓝色的衬衫。" },
+        { q: "Do you like this coat?", qZh: "你喜欢这件外套吗？", a: "No, I don't. I don't like black.", aZh: "不，我不喜欢。我不喜欢黑色。" }
+      ],
+      listenSentence: { en: "It's a blue shirt.", zh: "这是一件蓝色的衬衫。" },
+      trainSentence: { en: "Put on your shoes, Jeff.", zh: "Jeff，穿上你的鞋。" },
+      stamp: {
+        word: "shirt",
+        zh: "衬衫",
+        emoji: "👔",
+        chunks: ["sh", "irt"],
+        tip: "先把 sh 连在一起，再接 irt，shirt 就拼好啦。"
+      },
+      roleplay: {
+        scene: "妈妈指着刮风的窗外，提醒你穿上外套。",
+        speaker: "妈妈",
+        speakerEmoji: "👩",
+        prompt: "Put on your coat.",
+        promptZh: "穿上你的外套。",
+        model: "OK.",
+        modelZh: "好的。",
+        options: [
+          { en: "OK.", zh: "好的。", correct: true },
+          { en: "It's a blue shirt.", zh: "这是一件蓝衬衫。", correct: false },
+          { en: "I like apples.", zh: "我喜欢苹果。", correct: false }
+        ],
+        tip: "听到 Put on your ... 的穿衣指令，可以回答 OK. 或 OK, Mum."
+      },
+      teach: {
+        wrong: "It's blue shirt.",
+        right: "It's a blue shirt.",
+        prompt: "啵啵介绍衬衫时漏掉了一个小词，帮它补上。",
+        reasons: [
+          { zh: "单数衣物前要加上 a：a blue shirt。", correct: true },
+          { zh: "blue shirt 前面不需要 a。", correct: false }
+        ]
+      },
+      keySentence: { en: "Put on your coat. — OK. What's this? — It's a blue shirt.", zh: "穿上你的外套。好的。这是什么？这是一件蓝色的衬衫。" },
+      parent: {
+        target: "Put on your ... / It's a ... shirt / I don't like ...",
+        tonight: "出门前玩穿衣指令：家长说 Put on your coat / shoes / hat，孩子边做边说 OK.",
+        steps: [
+          "先把 coat、shoes、hat 和实物对应起来。",
+          "家长发指令 Put on your ...，等孩子完成动作。",
+          "孩子完成后再一起说一句 It's a ... 或 OK."
+        ],
+        homeTask: "给玩偶或家人画三件衣服，用 It's a ... shirt / coat / skirt 说一句。",
+        pitfall: "单数衣物前用 a / an；shoes 常用复数，不说 a shoes。",
+        question: "今天你想穿哪件衣服？为什么？",
+        microTip: "孩子指错衣服没关系，先让他完成动作，再自然重复一遍衣物名称。"
+      },
+      stampReward: { emoji: "👕", name: "阳光衣帽间", subtitle: "穿衣小达人" }
+    },
+    {
+      id: "u6",
+      vol: "2A",
+      volLabel: "二年级上册",
+      number: 6,
+      englishTitle: "Happy holiday!",
+      titleZh: "把春节祝福送回家",
+      station: "新春喜乐街",
+      badge: "🧧",
+      accent: "#e15f65",
+      accentSoft: "#fff0f0",
+      summary: "了解春节活动，用 Let's ... 发出邀请并送出祝福。",
+      story: {
+        sender: "挂着红灯笼的小福娃",
+        emoji: "🏮",
+        need: "春节庙会就要开场啦！剪纸、饺子和红衣服都准备好了，请把节日祝福和邀请准确送到喜乐街。"
+      },
+      words: [
+        { en: "holiday", zh: "假期", emoji: "🎊" },
+        { en: "paper-cut", zh: "剪纸", emoji: "✂️" },
+        { en: "jiaozi", zh: "饺子", emoji: "🥟" },
+        { en: "put up", zh: "张贴", emoji: "🎐" },
+        { en: "lucky", zh: "幸运的", emoji: "🍀" },
+        { en: "kite", zh: "风筝", emoji: "🪁" },
+        { en: "card", zh: "贺卡", emoji: "💌" },
+        { en: "Chinese New Year", zh: "春节", emoji: "🧧" }
+      ],
+      listenWordIds: [0, 1, 2, 4, 5, 6, 7],
+      pairs: [
+        { q: "Happy Chinese New Year!", qZh: "新春快乐！", a: "Happy Chinese New Year!", aZh: "新春快乐！" },
+        { q: "Let's make paper-cuts!", qZh: "我们一起做剪纸吧！", a: "Good idea!", aZh: "好主意！" },
+        { q: "Let's eat jiaozi!", qZh: "我们一起吃饺子吧！", a: "Yummy!", aZh: "真好吃！" },
+        { q: "Let's put on red coats!", qZh: "我们一起穿红外套吧！", a: "OK!", aZh: "好的！" }
+      ],
+      listenSentence: { en: "Let's make paper-cuts!", zh: "我们一起做剪纸吧！" },
+      trainSentence: { en: "Let's put on red coats!", zh: "我们一起穿红外套吧！" },
+      stamp: {
+        word: "lucky",
+        zh: "幸运的",
+        emoji: "🍀",
+        chunks: ["luck", "y"],
+        tip: "luck 后面接上 y 的轻音，lucky 就出现啦。"
+      },
+      roleplay: {
+        scene: "小福娃举着红纸和剪刀，邀请你一起做剪纸。",
+        speaker: "小福娃",
+        speakerEmoji: "🏮",
+        prompt: "Let's make paper-cuts!",
+        promptZh: "我们一起做剪纸吧！",
+        model: "Good idea!",
+        modelZh: "好主意！",
+        options: [
+          { en: "Good idea!", zh: "好主意！", correct: true },
+          { en: "I'm hungry.", zh: "我饿了。", correct: false },
+          { en: "It's rainy.", zh: "下雨了。", correct: false }
+        ],
+        tip: "别人发出 Let's ... 邀请，可以用 Good idea! 或 OK! 回应。"
+      },
+      teach: {
+        wrong: "Let's makes paper-cuts!",
+        right: "Let's make paper-cuts!",
+        prompt: "啵啵邀请大家做剪纸，可动词多了一个小尾巴。",
+        reasons: [
+          { zh: "Let's 后面的动词用原形 make。", correct: true },
+          { zh: "Let's 后面的动词要加 s。", correct: false }
+        ]
+      },
+      keySentence: { en: "Happy Chinese New Year! Let's make paper-cuts! — Good idea!", zh: "新春快乐！我们一起做剪纸吧！好主意！" },
+      parent: {
+        target: "Happy Chinese New Year! / Let's make paper-cuts / eat jiaozi / put on red coats. — Good idea! / OK!",
+        tonight: "一起做一张小剪纸或写一张祝福卡，边做边说 Let's make paper-cuts! 和 Happy Chinese New Year!。",
+        steps: [
+          "先听一遍节日祝福，再说说春节会做什么。",
+          "家长用 Let's ... 发出邀请，孩子用 Good idea! / OK! 回应。",
+          "最后一起做一个小手工，把英语放进动作里。"
+        ],
+        homeTask: "把家里的一件春节装饰指给孩子看，说一次 paper-cut / kite / card 或 jiaozi。",
+        pitfall: "Let's 后接动词原形：Let's make，不是 Let's makes。",
+        question: "春节时你最喜欢和家人一起做什么？",
+        microTip: "节日词可以放进真实动作里：包饺子时说 jiaozi，贴装饰时说 put up。"
+      },
+      stampReward: { emoji: "🧧", name: "新春喜乐街", subtitle: "春节小福娃" }
+    },
+    {
+      id: "u7",
+      vol: "2B",
+      volLabel: "二年级下册",
+      number: 1,
+      englishTitle: "Go around",
+      titleZh: "今天去哪儿",
+      station: "环游车站",
+      badge: "🚆",
+      accent: "#5fb4e8",
+      accentSoft: "#eaf7ff",
+      summary: "认识交通方式，用 by bus / by train 说出怎么去某地。",
+      story: {
+        sender: "背着旅行包的小熊",
+        emoji: "🐻",
+        need: "春天到啦！小熊一家要过春节、去三亚、逛动物园，可是车票全混在一起。请听清目的地和交通方式，把车票送到环游车站。"
+      },
+      words: [
+        { en: "bus", zh: "公交车", emoji: "🚌" },
+        { en: "car", zh: "汽车", emoji: "🚗" },
+        { en: "train", zh: "火车", emoji: "🚆" },
+        { en: "plane", zh: "飞机", emoji: "✈️" },
+        { en: "farm", zh: "农场", emoji: "🚜" },
+        { en: "by", zh: "乘坐；通过", emoji: "🎫" },
+        { en: "Chinese", zh: "中国的", emoji: "🇨🇳" },
+        { en: "new", zh: "新的", emoji: "✨" },
+        { en: "see", zh: "看见；看望", emoji: "👀" }
+      ],
+      listenWordIds: [0, 1, 2, 3, 4],
+      pairs: [
+        { q: "How do you go to school?", qZh: "你怎么去上学？", a: "I go to school by bus.", aZh: "我坐公交车去上学。" },
+        { q: "I go to Sanya.", qZh: "我去三亚。", a: "I go by plane.", aZh: "我坐飞机去。" },
+        { q: "It's Chinese New Year.", qZh: "春节到了。", a: "We go to my grandma's home by train.", aZh: "我们坐火车去奶奶家。" },
+        { q: "Let's go to the zoo.", qZh: "我们去动物园吧。", a: "Great! Let's see the animals.", aZh: "太好了！我们去看动物吧。" }
+      ],
+      listenSentence: { en: "It's Chinese New Year.", zh: "春节到了。" },
+      trainSentence: { en: "I go to school by bus.", zh: "我坐公交车去上学。" },
+      stamp: {
+        word: "train",
+        zh: "火车",
+        emoji: "🚆",
+        chunks: ["tr", "ain"],
+        tip: "tr 连在一起，再接上 ain，火车就出发啦。"
+      },
+      roleplay: {
+        scene: "小熊站在车站地图前，想知道你怎么去上学。",
+        speaker: "小熊",
+        speakerEmoji: "🐻",
+        prompt: "How do you go to school?",
+        promptZh: "你怎么去上学？",
+        model: "I go to school by bus.",
+        modelZh: "我坐公交车去上学。",
+        options: [
+          { en: "I go to school by bus.", zh: "我坐公交车去上学。", correct: true },
+          { en: "I go to school by plane.", zh: "我坐飞机去上学。", correct: false },
+          { en: "It's spring.", zh: "现在是春天。", correct: false }
+        ],
+        tip: "说清交通方式：go to + 地点 + by + 交通工具。"
+      },
+      teach: {
+        wrong: "I go to Sanya by a plane.",
+        right: "I go to Sanya by plane.",
+        prompt: "啵啵说坐飞机去三亚，可 by 后面多了一个小词。",
+        reasons: [
+          { zh: "by + 交通工具，中间不加 a / the。", correct: true },
+          { zh: "by plane 中间一定要加 a。", correct: false }
+        ]
+      },
+      keySentence: { en: "How do you go to school? — I go to school by bus. I go to Sanya by plane.", zh: "你怎么去上学？我坐公交车去上学。我去三亚坐飞机。" },
+      parent: {
+        target: "How do you go to ...? — I go to ... by bus / car / train / plane.",
+        tonight: "出门时指认公交车、小汽车、火车和飞机，用 I go by ... 说一句。",
+        steps: [
+          "先一起指认四种交通工具，不急着背。",
+          "家长说一个地点，孩子选择怎么去。",
+          "一起说完整句：I go to ... by ..."
+        ],
+        homeTask: "画一张环游地图，给动物园、三亚和奶奶家各选一种交通工具。",
+        pitfall: "by 后面直接接交通工具：by bus / by plane，中间不加 a / the。",
+        question: "如果可以去一个地方旅行，你想怎么去？",
+        microTip: "让孩子先听熟 by bus / by train 这些词块，再替换地点。"
+      },
+      stampReward: { emoji: "🚆", name: "环游车站", subtitle: "旅行小达人" }
     },
     {
       id: "u8",
       vol: "2B",
       volLabel: "二年级下册",
-      number: 8,
-      englishTitle: "Weather",
-      titleZh: "今天天气我来播",
-      station: "云朵气象台",
-      badge: "🌦️",
-      accent: "#43aac5",
-      accentSoft: "#e9f8fc",
-      summary: "播报天气，并为不同天气搭配衣服。",
+      number: 2,
+      englishTitle: "Jobs",
+      titleZh: "长大想做什么",
+      station: "职业小镇",
+      badge: "👩‍⚕️",
+      accent: "#47b781",
+      accentSoft: "#e9f9f0",
+      summary: "认识职业，用 He / She is a ... 介绍家人和自己的工作。",
       story: {
-        sender: "戴云朵帽的天气播报员",
-        emoji: "☁️",
-        need: "今晚的天气直播就要开始，可晴、雨、风、雪的图标和衣服卡全乱了。请帮播报员完成今天的节目！"
+        sender: "职业体验馆的兔馆长",
+        emoji: "🐇",
+        need: "职业小镇今天开放体验！司机、农民、医生和护士都缺一位小帮手，请听清职业名称，把工作卡送到正确的小镇居民手里。"
       },
       words: [
-        { en: "sunny", zh: "晴朗的", emoji: "☀️" },
-        { en: "windy", zh: "有风的", emoji: "🌬️" },
-        { en: "cloudy", zh: "多云的", emoji: "☁️" },
-        { en: "rainy", zh: "下雨的", emoji: "🌧️" },
-        { en: "snowy", zh: "下雪的", emoji: "🌨️" },
-        { en: "T-shirt", zh: "T 恤", emoji: "👕" },
-        { en: "raincoat", zh: "雨衣", emoji: "🧥" },
-        { en: "sweater", zh: "毛衣", emoji: "🧶" }
+        { en: "job", zh: "工作；职业", emoji: "💼" },
+        { en: "driver", zh: "司机", emoji: "🚌" },
+        { en: "farmer", zh: "农民", emoji: "🧑‍🌾" },
+        { en: "worker", zh: "工人", emoji: "👷" },
+        { en: "doctor", zh: "医生", emoji: "🩺" },
+        { en: "nurse", zh: "护士", emoji: "👩‍⚕️" },
+        { en: "teacher", zh: "老师", emoji: "👩‍🏫" },
+        { en: "our", zh: "我们的", emoji: "👨‍👩‍👧" }
       ],
-      listenWordIds: [0, 1, 2, 3, 4, 5, 6, 7],
+      listenWordIds: [1, 2, 3, 4, 5, 6],
       pairs: [
-        { q: "How's the weather?", qZh: "天气怎么样？", a: "It's sunny.", aZh: "天气晴朗。" },
-        { q: "How's the weather today?", qZh: "今天天气怎么样？", a: "It's windy and cold.", aZh: "今天有风又寒冷。" },
-        { q: "What do we need?", qZh: "我们需要什么？", a: "We need our raincoats.", aZh: "我们需要雨衣。" },
-        { q: "It's snowy. What do we need?", qZh: "下雪了，我们需要什么？", a: "We need our sweaters and coats.", aZh: "我们需要毛衣和外套。" }
+        { q: "What's your mother's job?", qZh: "你妈妈做什么工作？", a: "She is a doctor.", aZh: "她是一名医生。" },
+        { q: "Who is that man?", qZh: "那位男士是谁？", a: "He is my father. He is a driver.", aZh: "他是我的爸爸。他是一名司机。" },
+        { q: "Is your father a teacher?", qZh: "你爸爸是老师吗？", a: "No, he isn't. He is a worker.", aZh: "不，他不是。他是一名工人。" },
+        { q: "Do you want to be a nurse?", qZh: "你想成为一名护士吗？", a: "Yes, I do.", aZh: "是的，我想。" }
       ],
-      listenSentence: { en: "It's windy and cold.", zh: "天气有风又寒冷。" },
-      trainSentence: { en: "We need our raincoats.", zh: "我们需要雨衣。" },
+      listenSentence: { en: "She is a nurse.", zh: "她是一名护士。" },
+      trainSentence: { en: "My dad is a driver.", zh: "我爸爸是一名司机。" },
       stamp: {
-        word: "sunny",
-        zh: "晴朗的",
-        emoji: "☀️",
-        chunks: ["sun", "ny"],
-        tip: "sun 后面加上 y 的轻音，sun + ny 就是 sunny。"
+        word: "nurse",
+        zh: "护士",
+        emoji: "👩‍⚕️",
+        chunks: ["nur", "se"],
+        tip: "nur 加上 se 的轻音，nurse 就出现啦。"
       },
       roleplay: {
-        scene: "窗外下着雨。播报员指着窗外，请你完成今天的天气播报。",
-        speaker: "天气播报员",
-        speakerEmoji: "☁️",
-        prompt: "How's the weather?",
-        promptZh: "天气怎么样？",
-        model: "It's rainy. We need our raincoats.",
-        modelZh: "下雨了，我们需要雨衣。",
+        scene: "兔馆长指着戴听诊器的妈妈，问她的工作是什么。",
+        speaker: "兔馆长",
+        speakerEmoji: "🐇",
+        prompt: "What's your mother's job?",
+        promptZh: "你妈妈做什么工作？",
+        model: "She is a doctor.",
+        modelZh: "她是一名医生。",
         options: [
-          { en: "It's rainy. We need our raincoats.", zh: "下雨了，我们需要雨衣。", correct: true },
-          { en: "It's sunny. We need our T-shirts.", zh: "晴天，我们需要 T 恤。", correct: false },
-          { en: "It's Friday.", zh: "今天星期五。", correct: false }
+          { en: "She is a doctor.", zh: "她是一名医生。", correct: true },
+          { en: "He is a doctor.", zh: "他是一名医生。", correct: false },
+          { en: "She is a driver.", zh: "她是一名司机。", correct: false }
         ],
-        tip: "先说天气 It's rainy.，再说衣服 We need our raincoats.。"
+        tip: "介绍妈妈的职业，用 She is a + 职业。"
       },
       teach: {
-        wrong: "It's rain today.",
-        right: "It's rainy today.",
-        prompt: "啵啵把天气说成了“雨”，帮它换成描述天气的形容词。",
+        wrong: "She is doctor.",
+        right: "She is a doctor.",
+        prompt: "啵啵介绍医生时漏掉了一个小词，帮它补上。",
         reasons: [
-          { zh: "描述天气用形容词 rainy。", correct: true },
-          { zh: "rain 和 rainy 完全一样。", correct: false }
+          { zh: "单数职业名称前要加 a：a doctor。", correct: true },
+          { zh: "doctor 前面不需要 a。", correct: false }
         ]
       },
-      keySentence: { en: "How's the weather? — It's rainy. We need our raincoats.", zh: "天气怎么样？下雨了，我们需要雨衣。" },
+      keySentence: { en: "What's your mother's job? — She is a doctor. He is my father. He is a driver.", zh: "你妈妈做什么工作？她是一名医生。他是我爸爸，他是一名司机。" },
       parent: {
-        target: "How's the weather? — It's sunny / windy / cloudy / rainy / snowy. / We need ...",
-        tonight: "早晨看窗外做一次英文天气播报，再一起选今天要穿的衣服。",
+        target: "What's your ...'s job? — He / She is a ... / Is he / she a ...? — Yes, he / she is.",
+        tonight: "做一张家庭职业卡，给每位家人配一句 He / She is a ...",
         steps: [
-          "家长先问 How's the weather?。",
-          "孩子说出一个天气词，能加 and cold 等更棒。",
-          "一起看衣柜，说一句 We need our ...。"
+          "先看照片或职业图，说出 job / doctor / nurse / driver / farmer / worker。",
+          "家长问 What's your mother's job?，孩子用 She is a ... 回答。",
+          "再问 Do you want to be a ...?，孩子自由选择 Yes 或 No。"
         ],
-        homeTask: "在窗边画四个天气图标，晴天、有风、下雨、下雪各说一遍。",
-        pitfall: "天气词结尾的 y 不是“没意义”，它把名词变成描述天气的形容词，比如 rain → rainy。",
-        question: "今天是什么天气？出门需要带什么？",
-        microTip: "先让孩子听懂 How's，不要求家长讲缩写来源；说顺了自然明白。"
+        homeTask: "画出三种职业，并用 I want to be a ... 说一句自己的小愿望。",
+        pitfall: "不要漏掉 a：She is a nurse；he / she 要跟人物一致。",
+        question: "你长大以后想做什么？为什么？",
+        microTip: "用 -er 规律帮助记忆：drive → driver、farm → farmer、work → worker。"
       },
-      stampReward: { emoji: "🌦️", name: "云朵气象台", subtitle: "天气小主播" }
+      stampReward: { emoji: "💼", name: "职业小镇", subtitle: "职业体验官" }
     },
     {
       id: "u9",
       vol: "2B",
       volLabel: "二年级下册",
-      number: 9,
-      englishTitle: "Hello, Months!",
-      titleZh: "苹果树月历",
-      station: "十二月小火车",
-      badge: "🚂",
-      accent: "#6f8be8",
-      accentSoft: "#eef2ff",
-      summary: "认识十二个月份，观察苹果树随月份变化。",
+      number: 3,
+      englishTitle: "On the farm",
+      titleZh: "农场里的新朋友",
+      station: "青青农场",
+      badge: "🐄",
+      accent: "#52b77d",
+      accentSoft: "#eaf9ef",
+      summary: "认识农场动物与植物，描述农场里能看到和能做的事。",
       story: {
-        sender: "苹果树列车长",
-        emoji: "🌳",
-        need: "十二个月份车厢排错了顺序，苹果树的花和果实也找不到自己的月份。请把月份车厢按顺序接好！"
+        sender: "戴草帽的农场爷爷",
+        emoji: "👨‍🌾",
+        need: "爷爷的农场里，奶牛、小鸡和绵羊都在等早餐！可草料卡和农场画作被风吹乱了，请帮忙把农场里的声音送回去。"
       },
       words: [
-        { en: "January", zh: "一月", emoji: "🎆" },
-        { en: "February", zh: "二月", emoji: "💗" },
-        { en: "March", zh: "三月", emoji: "🌱" },
-        { en: "April", zh: "四月", emoji: "🌧️" },
-        { en: "May", zh: "五月", emoji: "🌷" },
-        { en: "June", zh: "六月", emoji: "🍉" },
-        { en: "July", zh: "七月", emoji: "🏖️" },
-        { en: "August", zh: "八月", emoji: "🌻" },
-        { en: "September", zh: "九月", emoji: "🍎" },
-        { en: "October", zh: "十月", emoji: "🍂" },
-        { en: "November", zh: "十一月", emoji: "🍁" },
-        { en: "December", zh: "十二月", emoji: "❄️" }
+        { en: "cow", zh: "奶牛", emoji: "🐄" },
+        { en: "chicken", zh: "鸡", emoji: "🐔" },
+        { en: "sheep", zh: "绵羊", emoji: "🐑" },
+        { en: "flower", zh: "花", emoji: "🌼" },
+        { en: "grass", zh: "草", emoji: "🌿" },
+        { en: "child", zh: "孩子", emoji: "🧒" },
+        { en: "feed", zh: "喂养", emoji: "🌾" },
+        { en: "painting", zh: "绘画作品", emoji: "🖼️" }
       ],
-      listenWordIds: [2, 4, 8, 10, 11],
+      listenWordIds: [0, 1, 2, 3, 4],
       pairs: [
-        { q: "Which month do you like?", qZh: "你喜欢哪个月份？", a: "I like May.", aZh: "我喜欢五月。" },
-        { q: "What month is it?", qZh: "现在是几月？", a: "It is May now.", aZh: "现在是五月。" },
-        { q: "What are the flowers doing?", qZh: "花儿在做什么？", a: "The flowers are blooming.", aZh: "花儿正在开放。" },
-        { q: "What month comes after October?", qZh: "十月之后是几月？", a: "November.", aZh: "十一月。" }
+        { q: "Whose farm is it?", qZh: "这是谁的农场？", a: "My grandpa has a farm.", aZh: "我爷爷有一个农场。" },
+        { q: "What do you have?", qZh: "你们有什么？", a: "We have some grass.", aZh: "我们有一些草。" },
+        { q: "Look at the cow.", qZh: "看那头奶牛。", a: "Let's feed it.", aZh: "我们去喂它吧。" },
+        { q: "Can you help me?", qZh: "你能帮帮我吗？", a: "Yes, I can.", aZh: "是的，我能。" }
       ],
-      listenSentence: { en: "It is May now.", zh: "现在是五月。" },
-      trainSentence: { en: "The flowers are blooming.", zh: "花儿正在开放。" },
+      listenSentence: { en: "My grandpa has a farm.", zh: "我爷爷有一个农场。" },
+      trainSentence: { en: "My grandpa has a farm.", zh: "我爷爷有一个农场。" },
       stamp: {
-        word: "September",
-        zh: "九月",
-        emoji: "🍎",
-        chunks: ["Sep", "tem", "ber"],
-        tip: "Sep-tem-ber 有三个音节，边拍手边拼，九月小火车就接好啦。"
+        word: "sheep",
+        zh: "绵羊",
+        emoji: "🐑",
+        chunks: ["sh", "eep"],
+        tip: "sh 连在一起，再接 eep，绵羊就跳出来啦。"
       },
       roleplay: {
-        scene: "苹果树列车长指着五月的花海，问你喜欢哪个月份。",
-        speaker: "苹果树列车长",
-        speakerEmoji: "🌳",
-        prompt: "Which month do you like?",
-        promptZh: "你喜欢哪个月份？",
-        model: "I like May.",
-        modelZh: "我喜欢五月。",
+        scene: "农场爷爷提着草料桶，想请小朋友帮忙喂牛。",
+        speaker: "农场爷爷",
+        speakerEmoji: "👨‍🌾",
+        prompt: "Can you help me?",
+        promptZh: "你能帮帮我吗？",
+        model: "Yes, I can.",
+        modelZh: "是的，我能。",
         options: [
-          { en: "I like May.", zh: "我喜欢五月。", correct: true },
-          { en: "I like Monday.", zh: "我喜欢星期一。", correct: false },
-          { en: "It is May.", zh: "现在是五月。", correct: false }
+          { en: "Yes, I can.", zh: "是的，我能。", correct: true },
+          { en: "It's a kite.", zh: "它是一只风筝。", correct: false },
+          { en: "I'm a doctor.", zh: "我是一名医生。", correct: false }
         ],
-        tip: "问喜欢哪个月，用 I like + 月份 回答；It is May. 是在说“现在是五月”。"
+        tip: "别人请你帮忙，用 Yes, I can. 回应。"
       },
       teach: {
-        wrong: "It is may now.",
-        right: "It is May now.",
-        prompt: "啵啵把五月写成了小写，帮它把月份名写好。",
+        wrong: "My grandpa have a farm.",
+        right: "My grandpa has a farm.",
+        prompt: "啵啵介绍爷爷的农场时用错了“有”，帮它改一改。",
         reasons: [
-          { zh: "月份名是专有名词，首字母要大写。", correct: true },
-          { zh: "月份名永远都写小写。", correct: false }
+          { zh: "my grandpa 是第三人称单数，用 has。", correct: true },
+          { zh: "grandpa 后面要用 have。", correct: false }
         ]
       },
-      keySentence: { en: "Which month do you like? — I like May. It is May now. The flowers are blooming.", zh: "你喜欢哪个月份？我喜欢五月。现在是五月，花儿正在开放。" },
+      keySentence: { en: "My grandpa has a farm. We have some grass. Look at the cow!", zh: "我爷爷有一个农场。我们有一些草。看那头奶牛！" },
       parent: {
-        target: "Which month do you like? — I like ... / It is ... now.",
-        tonight: "一起拍手读月份：March、May、September、November 多听几遍，再找找家人的生日月份。",
+        target: "My grandpa has a farm. / We have some grass. / Can you help me? — Yes, I can.",
+        tonight: "玩农场指认：家长说 cow / chicken / sheep / flower / grass，孩子指图并说 Look at the ...。",
         steps: [
-          "先按顺序听十二个月份，不要求当天背完。",
-          "挑三个特别容易混的月份，慢速跟读。",
-          "最后问 Which month do you like?，让孩子自由选择。"
+          "先一起指认农场里的动物和植物。",
+          "家长说 Look at the ...，孩子找出对应图片。",
+          "最后请孩子帮忙做一件小事，用 Can you help me? 提问。"
         ],
-        homeTask: "在日历上圈出三个节日或家人生日，用英语说一次所在月份。",
-        pitfall: "月份名较长，先拍手分音节，如 Sep-tem-ber、No-vem-ber、De-cem-ber。",
-        question: "你最喜欢的月份是哪一个月？那个月会有什么有趣的事？",
-        microTip: "孩子记住顺序比一次读准所有月份更重要；允许指着日历慢慢找。"
+        homeTask: "画一幅农场画，至少画出三种动物，并说一句 Look at the ...。",
+        pitfall: "grandpa 是第三人称单数，用 has，不用 have。",
+        question: "农场里你最喜欢哪一种动物？",
+        microTip: "sheep 单复数同形，二年级先认识 sheep 这个词，不急着讲语法。"
       },
-      stampReward: { emoji: "🚂", name: "十二月小火车", subtitle: "月份列车长" }
+      stampReward: { emoji: "🐄", name: "青青农场", subtitle: "小小饲养员" }
     },
     {
       id: "u10",
       vol: "2B",
       volLabel: "二年级下册",
-      number: 10,
-      englishTitle: "Happy Birthday!",
-      titleZh: "惊喜生日派对",
-      station: "生日蛋糕广场",
-      badge: "🎂",
-      accent: "#e977a7",
-      accentSoft: "#fff0f7",
-      summary: "询问生日月份，表达喜欢的礼物和颜色。",
+      number: 4,
+      englishTitle: "In class",
+      titleZh: "今天上什么课",
+      station: "魔法教室",
+      badge: "🎒",
+      accent: "#8b70d8",
+      accentSoft: "#f2edff",
+      summary: "认识学校课程，表达自己喜欢和不喜欢的课。",
       story: {
-        sender: "正在筹备派对的蛋糕师",
-        emoji: "🧁",
-        need: "生日蛋糕广场要办一场惊喜派对！请确认小寿星的生日月份、喜欢的蛋糕、颜色和贺卡，让派对准时开始。"
+        sender: "会变魔法的小课表",
+        emoji: "📚",
+        need: "魔法教室的课表全乱了！美术、音乐、英语和体育都找不到自己的位置，请听清课程名称，把今天的课表送回教室。"
       },
       words: [
-        { en: "birthday", zh: "生日", emoji: "🎂" },
-        { en: "cake", zh: "蛋糕", emoji: "🍰" },
-        { en: "flower", zh: "花", emoji: "🌷" },
-        { en: "card", zh: "贺卡", emoji: "💌" },
-        { en: "gift", zh: "礼物", emoji: "🎁" },
-        { en: "colour", zh: "颜色", emoji: "🎨" },
-        { en: "red", zh: "红色", emoji: "🔴" },
-        { en: "February", zh: "二月", emoji: "💗" }
+        { en: "class", zh: "课；班级", emoji: "🏫" },
+        { en: "English", zh: "英语", emoji: "🔤" },
+        { en: "maths", zh: "数学", emoji: "➗" },
+        { en: "music", zh: "音乐", emoji: "🎵" },
+        { en: "PE", zh: "体育课", emoji: "🏃" },
+        { en: "art", zh: "美术", emoji: "🎨" },
+        { en: "paper", zh: "纸", emoji: "📄" },
+        { en: "box", zh: "盒子", emoji: "📦" }
       ],
-      listenWordIds: [0, 1, 2, 3, 4, 6, 7],
+      listenWordIds: [1, 2, 3, 4, 5],
       pairs: [
-        { q: "When is your birthday?", qZh: "你的生日在什么时候？", a: "My birthday is in February.", aZh: "我的生日在二月。" },
-        { q: "Do you like cakes?", qZh: "你喜欢蛋糕吗？", a: "Yes, I do. They are yummy.", aZh: "是的，它们很好吃。" },
-        { q: "What colour do you like?", qZh: "你喜欢什么颜色？", a: "I like red.", aZh: "我喜欢红色。" },
-        { q: "What's this for you?", qZh: "这是给你的什么？", a: "Here is a birthday card for you.", aZh: "这是给你的生日贺卡。" }
+        { q: "What classes do you have?", qZh: "你有什么课？", a: "I have art and music.", aZh: "我有美术课和音乐课。" },
+        { q: "Do you like PE?", qZh: "你喜欢体育课吗？", a: "No, I don't. But I can try!", aZh: "不，我不喜欢。但我可以试试！" },
+        { q: "Let me show you!", qZh: "让我给你展示一下！", a: "Great! I like PE now.", aZh: "太棒了！我现在喜欢体育课了。" },
+        { q: "What's in the box?", qZh: "盒子里有什么？", a: "Paper and an umbrella.", aZh: "纸和一把雨伞。" }
       ],
-      listenSentence: { en: "My birthday is in February.", zh: "我的生日在二月。" },
-      trainSentence: { en: "Here is a birthday card for you.", zh: "这是给你的生日贺卡。" },
+      listenSentence: { en: "I have art and music.", zh: "我有美术课和音乐课。" },
+      trainSentence: { en: "I have art and music.", zh: "我有美术课和音乐课。" },
       stamp: {
-        word: "birthday",
-        zh: "生日",
-        emoji: "🎂",
-        chunks: ["birth", "day"],
-        tip: "birth 加上 day，就是属于你的特别日子 birthday。"
+        word: "music",
+        zh: "音乐",
+        emoji: "🎵",
+        chunks: ["mu", "sic"],
+        tip: "mu 加上 sic 的轻音，music 就唱起来啦。"
       },
       roleplay: {
-        scene: "今天你扮演一位生日在二月的小寿星，蛋糕师正在问你。",
-        speaker: "蛋糕师",
-        speakerEmoji: "🧁",
-        prompt: "When is your birthday?",
-        promptZh: "你的生日在什么时候？",
-        model: "My birthday is in February.",
-        modelZh: "我的生日在二月。",
+        scene: "同桌问你今天有什么课，请你看看魔法课表回答。",
+        speaker: "同桌",
+        speakerEmoji: "🧒",
+        prompt: "What classes do you have?",
+        promptZh: "你有什么课？",
+        model: "I have art and music.",
+        modelZh: "我有美术课和音乐课。",
         options: [
-          { en: "My birthday is in February.", zh: "我的生日在二月。", correct: true },
-          { en: "My birthday is on February.", zh: "我的生日在二月（用词不自然）。", correct: false },
-          { en: "I like cakes.", zh: "我喜欢蛋糕。", correct: false }
+          { en: "I have art and music.", zh: "我有美术课和音乐课。", correct: true },
+          { en: "I have a cow.", zh: "我有一头奶牛。", correct: false },
+          { en: "It's snowy.", zh: "正在下雪。", correct: false }
         ],
-        tip: "生日在哪个月，用 in + 月份：in February。"
+        tip: "回答有什么课，用 I have + 课程。"
       },
       teach: {
-        wrong: "My birthday is on February.",
-        right: "My birthday is in February.",
-        prompt: "啵啵把生日月份前面的小词用错了，请帮它修好。",
+        wrong: "I don't likes PE.",
+        right: "I don't like PE.",
+        prompt: "啵啵说它不喜欢体育课，可动词多了一个小尾巴。",
         reasons: [
-          { zh: "月份前用 in，in February。", correct: true },
-          { zh: "所有月份前都要用 on。", correct: false }
+          { zh: "don't 后面的动词用原形 like。", correct: true },
+          { zh: "don't 后面的动词要加 s。", correct: false }
         ]
       },
-      keySentence: { en: "When is your birthday? — My birthday is in February.", zh: "你的生日在什么时候？我的生日在二月。" },
+      keySentence: { en: "What classes do you have? — I have art and music. / I don't like PE.", zh: "你有什么课？我有美术课和音乐课。我不喜欢体育课。" },
       parent: {
-        target: "When is your birthday? — My birthday is in ... / Do you like ...? — Yes, I do.",
-        tonight: "做一张家庭生日月历，让孩子先说自己的生日，再问爸爸妈妈的生日。",
+        target: "What classes do you have? — I have ... / I like ... / I don't like ...",
+        tonight: "翻看孩子的课程表，用 What classes do you have? 问今天有什么课，再聊最喜欢哪一科。",
         steps: [
-          "先问 When is your birthday?，允许孩子看月历回答。",
-          "再问 Do you like cakes / flowers?，孩子用 Yes, I do. 或 No, I don't. 回答。",
-          "最后一起说一句 Happy birthday!。"
+          "先看课程表，找出 English、maths、music、PE、art。",
+          "家长问 What classes do you have?，孩子用 I have ... 回答。",
+          "再问 Do you like ...?，鼓励孩子说真实感受。"
         ],
-        homeTask: "给家人画一张生日贺卡，写上月份，并说 Here is a birthday card for you.",
-        pitfall: "生日在某个月用 in February，具体日期才用 on；二年级先听熟 in + 月份。",
-        question: "你希望怎样过生日？想邀请谁？",
-        microTip: "如果孩子说 on February，可以笑着示范 My birthday is in February.，再让他选最喜欢的月份替换。"
+        homeTask: "画一张最喜欢的课程表，给 English、maths、music、PE、art 各配一个小图标。",
+        pitfall: "I like 和 I don't like 后面接课程名；don't 后动词用原形。",
+        question: "今天哪一节课最有趣？为什么？",
+        microTip: "孩子说 I don't like PE 时，允许真实表达，再邀请他说 But I can try!。"
       },
-      stampReward: { emoji: "🎂", name: "生日蛋糕广场", subtitle: "派对策划师" }
+      stampReward: { emoji: "🎒", name: "魔法教室", subtitle: "课表小管家" }
     },
     {
       id: "u11",
       vol: "2B",
       volLabel: "二年级下册",
-      number: 11,
-      englishTitle: "The Five Magic Words",
-      titleZh: "五颗魔法星",
-      station: "魔法礼貌镇",
-      badge: "✨",
-      accent: "#30b7a5",
-      accentSoft: "#e8fbf7",
-      summary: "在真实情境里使用请、谢谢、对不起和回应。",
+      number: 5,
+      englishTitle: "Fun time",
+      titleZh: "我的拿手好戏",
+      station: "才艺游乐场",
+      badge: "🎤",
+      accent: "#f0789a",
+      accentSoft: "#fff0f5",
+      summary: "谈论会做的事情，询问和展示自己的才艺。",
       story: {
-        sender: "五颗魔法星的信使",
-        emoji: "🌟",
-        need: "魔法礼貌镇的五颗星星被风吹跑了！请把 Please、Thank you、Excuse me、I'm sorry 和 You are welcome 送回正确的对话里。"
+        sender: "拿着小话筒的才艺主持人",
+        emoji: "🎙️",
+        need: "才艺游乐场的舞台灯光亮啦！唱歌、跳舞、画画和足球小将都在等上场，请听清大家会做什么，把节目单送对。"
       },
       words: [
-        { en: "please", zh: "请", emoji: "🙏" },
-        { en: "thank you", zh: "谢谢你", emoji: "💖" },
-        { en: "excuse me", zh: "打扰一下", emoji: "🙋" },
-        { en: "sorry", zh: "对不起", emoji: "😔" },
-        { en: "welcome", zh: "不用谢", emoji: "🤗" },
-        { en: "cupcake", zh: "纸杯蛋糕", emoji: "🧁" },
-        { en: "banana", zh: "香蕉", emoji: "🍌" },
-        { en: "apple", zh: "苹果", emoji: "🍎" }
+        { en: "sing", zh: "唱歌", emoji: "🎤" },
+        { en: "dance", zh: "跳舞", emoji: "💃" },
+        { en: "draw", zh: "画画", emoji: "🖌️" },
+        { en: "football", zh: "足球", emoji: "⚽" },
+        { en: "play football", zh: "踢足球", emoji: "🥅" },
+        { en: "kick", zh: "踢", emoji: "🦵" },
+        { en: "can", zh: "能；会", emoji: "✅" },
+        { en: "well", zh: "好地", emoji: "🌟" }
       ],
-      listenWordIds: [5, 6, 7],
+      listenWordIds: [0, 1, 2, 3, 5],
       pairs: [
-        { q: "Can I have a banana?", qZh: "我可以要一根香蕉吗？", a: "Here you are.", aZh: "给你。" },
-        { q: "Thank you!", qZh: "谢谢你！", a: "You are welcome.", aZh: "不用谢。" },
-        { q: "I'm sorry.", qZh: "对不起。", a: "That's OK.", aZh: "没关系。" },
-        { q: "An apple for me, please.", qZh: "请给我一个苹果。", a: "Sure.", aZh: "当然可以。" }
+        { q: "What can you do?", qZh: "你会做什么？", a: "I can sing.", aZh: "我会唱歌。" },
+        { q: "What can she do?", qZh: "她会做什么？", a: "She can dance.", aZh: "她会跳舞。" },
+        { q: "Let's play football.", qZh: "我们踢足球吧。", a: "OK! I can play football well!", aZh: "好的！我足球踢得很好！" },
+        { q: "Can you draw?", qZh: "你会画画吗？", a: "Yes, I can.", aZh: "是的，我会。" }
       ],
-      listenSentence: { en: "Here you are.", zh: "给你。" },
-      trainSentence: { en: "An apple for me, please.", zh: "请给我一个苹果。" },
+      listenSentence: { en: "She can dance.", zh: "她会跳舞。" },
+      trainSentence: { en: "I can play football well!", zh: "我足球踢得很好！" },
       stamp: {
-        word: "please",
-        zh: "请",
-        emoji: "🙏",
-        chunks: ["pl", "ease"],
-        tip: "pl 连在一起，再接 ease，please 就带着魔法出现了。"
+        word: "dance",
+        zh: "跳舞",
+        emoji: "💃",
+        chunks: ["d", "ance"],
+        tip: "d 的轻音加上 ance，dance 就转起圈来啦。"
       },
       roleplay: {
-        scene: "你是礼貌镇的小店长。小顾客想要一根香蕉，请你回应。",
-        speaker: "小顾客",
-        speakerEmoji: "🐻",
-        prompt: "Can I have a banana?",
-        promptZh: "我可以要一根香蕉吗？",
-        model: "Here you are.",
-        modelZh: "给你。",
+        scene: "才艺主持人把话筒递给你，问你会做什么。",
+        speaker: "才艺主持人",
+        speakerEmoji: "🎙️",
+        prompt: "What can you do?",
+        promptZh: "你会做什么？",
+        model: "I can sing.",
+        modelZh: "我会唱歌。",
         options: [
-          { en: "Here you are.", zh: "给你。", correct: true },
-          { en: "You are welcome.", zh: "不用谢。", correct: false },
-          { en: "I'm sorry.", zh: "对不起。", correct: false }
+          { en: "I can sing.", zh: "我会唱歌。", correct: true },
+          { en: "She can dance.", zh: "她会跳舞。", correct: false },
+          { en: "I'm a nurse.", zh: "我是一名护士。", correct: false }
         ],
-        tip: "把东西递给别人时，说 Here you are."
+        tip: "问你会做什么，用 I can + 动作原形回答。"
       },
       teach: {
-        wrong: "Thank you! — Thank you!",
-        right: "Thank you! — You are welcome.",
-        prompt: "别人向啵啵道谢，啵啵却一直说谢谢。帮它换一句合适的回应。",
+        wrong: "She can dances.",
+        right: "She can dance.",
+        prompt: "啵啵夸她会跳舞，可动词多了一个小尾巴。",
         reasons: [
-          { zh: "别人道谢，我们回答 You are welcome。", correct: true },
-          { zh: "回应感谢也要说 Thank you。", correct: false }
+          { zh: "can 后面的动词保持原形 dance。", correct: true },
+          { zh: "she 后面的动词都要加 s。", correct: false }
         ]
       },
-      keySentence: { en: "Can I have a banana? — Here you are. / Thank you! — You are welcome.", zh: "我可以要一根香蕉吗？给你。谢谢你！不用谢。" },
+      keySentence: { en: "What can you do? — I can sing. / She can dance. / I can play football well!", zh: "你会做什么？我会唱歌。她会跳舞。我足球踢得很好！" },
       parent: {
-        target: "Can I have ...? — Here you are. / Thank you! — You are welcome. / I'm sorry. — That's OK.",
-        tonight: "在递水果、借过和不小心碰到别人时，自然用出五个魔法词，不专门“考试”。",
+        target: "What can you do? — I can sing / dance / draw / play football. / Can you ...? — Yes, I can.",
+        tonight: "家庭才艺 1 分钟：轮流表演唱歌、跳舞、画画或踢球动作，用 I can ... 介绍自己。",
         steps: [
-          "家长先做示范，把 Please、Thank you 放进真实动作里。",
-          "请孩子递给你一样东西，轮流说请求和回应。",
-          "一天只重点练一个情境，避免五个词同时纠正。"
+          "家长先示范一个动作并说 I can ...",
+          "换孩子表演，家长问 What can you do?",
+          "孩子说完整句后，再一起夸一句 Well done!"
         ],
-        homeTask: "吃水果时玩“小小点心店”：孩子说 Can I have an apple, please?，家长答 Here you are.",
-        pitfall: "Excuse me 用于打扰或借过，I'm sorry 用于做错事；先让孩子感受情境，再区分两个词。",
-        question: "今天你听到谁说谢谢？你是怎么回应的？",
-        microTip: "礼貌语的价值在于真实使用，家长主动说、慢慢等，比反复抽问更有效。"
+        homeTask: "制作一张才艺卡，画出自己最擅长的一件事，并说 I can ... well!",
+        pitfall: "can 后面永远接动词原形：I can sing，不是 I can sings。",
+        question: "你最想学会哪一项新本领？",
+        microTip: "孩子做动作时别急着打断，等动作完成后一起说整句。"
       },
-      stampReward: { emoji: "✨", name: "魔法礼貌镇", subtitle: "礼貌魔法师" }
+      stampReward: { emoji: "🎤", name: "才艺游乐场", subtitle: "舞台小明星" }
     },
     {
       id: "u12",
       vol: "2B",
       volLabel: "二年级下册",
-      number: 12,
-      englishTitle: "Ready to Help",
-      titleZh: "气球与彩虹桥",
-      station: "互助彩虹桥",
-      badge: "🤝",
-      accent: "#5a78c8",
-      accentSoft: "#eef2ff",
-      summary: "主动求助和帮忙，礼貌借物，合作完成任务。",
+      number: 6,
+      englishTitle: "My happy week",
+      titleZh: "把一周安排好",
+      station: "七日计划站",
+      badge: "📅",
+      accent: "#f0ad3d",
+      accentSoft: "#fff7df",
+      summary: "认识一周七天，制定每天的小计划并礼貌请求物品。",
       story: {
-        sender: "背着气球的小河狸",
-        emoji: "🦫",
-        need: "彩虹桥上的水果滚了一地，气球也还没挂好。请用英语求助、借笔、捡水果、挂气球，把大家的力量连成一座桥！"
+        sender: "戴星期帽的小闹钟",
+        emoji: "⏰",
+        need: "新的一周开始啦！星期车厢排错了顺序，周五的足球和周四的画画也找不到位置。请把七天和计划准确送进计划站。"
       },
       words: [
-        { en: "help", zh: "帮助", emoji: "🤝" },
-        { en: "worry", zh: "担心", emoji: "😟" },
-        { en: "kind", zh: "友善的", emoji: "💛" },
-        { en: "pen", zh: "钢笔", emoji: "🖊️" },
-        { en: "paint", zh: "颜料", emoji: "🎨" },
-        { en: "balloons", zh: "气球", emoji: "🎈" },
-        { en: "fruit", zh: "水果", emoji: "🍎" },
-        { en: "pick up", zh: "捡起", emoji: "🧺" }
+        { en: "week", zh: "星期；周", emoji: "🗓️" },
+        { en: "Monday", zh: "星期一", emoji: "1️⃣" },
+        { en: "Tuesday", zh: "星期二", emoji: "2️⃣" },
+        { en: "Wednesday", zh: "星期三", emoji: "3️⃣" },
+        { en: "Thursday", zh: "星期四", emoji: "4️⃣" },
+        { en: "Friday", zh: "星期五", emoji: "5️⃣" },
+        { en: "Saturday", zh: "星期六", emoji: "6️⃣" },
+        { en: "Sunday", zh: "星期日", emoji: "7️⃣" },
+        { en: "every day", zh: "每天", emoji: "🔁" }
       ],
-      listenWordIds: [3, 4, 5, 6],
+      listenWordIds: [1, 2, 3, 4, 5, 6, 7],
       pairs: [
-        { q: "Who can help me, please?", qZh: "请问谁能帮帮我？", a: "I can help you.", aZh: "我可以帮你。" },
-        { q: "May I use your pen, please?", qZh: "我可以借用你的钢笔吗？", a: "Sure. Here you are.", aZh: "当然可以，给你。" },
-        { q: "I can't hang the balloons.", qZh: "我挂不好气球。", a: "Don't worry. I can help you.", aZh: "别担心，我可以帮你。" },
-        { q: "You helped me!", qZh: "你帮了我！", a: "You're so kind.", aZh: "你真友善。" }
+        { q: "What day is it today?", qZh: "今天星期几？", a: "It's Thursday.", aZh: "今天星期四。" },
+        { q: "Let's play football on Friday!", qZh: "我们星期五踢足球吧！", a: "OK!", aZh: "好的！" },
+        { q: "Let's draw pictures on Thursday!", qZh: "我们星期四画画吧！", a: "Great!", aZh: "太棒了！" },
+        { q: "Can I have some boxes?", qZh: "我可以要一些盒子吗？", a: "Yes, you can.", aZh: "是的，你可以。" }
       ],
-      listenSentence: { en: "Sure. Here you are.", zh: "当然可以，给你。" },
-      trainSentence: { en: "May I use your pen, please?", zh: "我可以借用你的钢笔吗？" },
+      listenSentence: { en: "I go to school every day.", zh: "我每天去上学。" },
+      trainSentence: { en: "Let's play football on Friday!", zh: "我们星期五踢足球吧！" },
       stamp: {
-        word: "balloons",
-        zh: "气球",
-        emoji: "🎈",
-        chunks: ["bal", "loons"],
-        tip: "bal + loons 两个音节，边读边想象气球一个个飘起来。"
+        word: "Friday",
+        zh: "星期五",
+        emoji: "5️⃣",
+        chunks: ["Fri", "day"],
+        tip: "很多星期词都以 day 结尾，Fri + day 就是 Friday。"
       },
       roleplay: {
-        scene: "小河狸礼貌地向你借钢笔，请你同意并递给他。",
-        speaker: "小河狸",
-        speakerEmoji: "🦫",
-        prompt: "May I use your pen, please?",
-        promptZh: "我可以借用你的钢笔吗？",
-        model: "Sure. Here you are.",
-        modelZh: "当然可以，给你。",
+        scene: "小闹钟指着日历上的星期三，问今天星期几。",
+        speaker: "小闹钟",
+        speakerEmoji: "⏰",
+        prompt: "What day is it today?",
+        promptZh: "今天星期几？",
+        model: "It's Wednesday.",
+        modelZh: "今天星期三。",
         options: [
-          { en: "Sure. Here you are.", zh: "当然可以，给你。", correct: true },
-          { en: "You are welcome.", zh: "不用谢。", correct: false },
-          { en: "I'm sorry.", zh: "对不起。", correct: false }
+          { en: "It's Wednesday.", zh: "今天星期三。", correct: true },
+          { en: "It's seven o'clock.", zh: "七点了。", correct: false },
+          { en: "It's sunny.", zh: "天气晴朗。", correct: false }
         ],
-        tip: "同意借东西，回答 Sure. Here you are."
+        tip: "问今天星期几，回答 It's + 星期。"
       },
       teach: {
-        wrong: "May I use your pen, please? — You are welcome.",
-        right: "May I use your pen, please? — Sure. Here you are.",
-        prompt: "小河狸是在借东西，不是在道谢。帮啵啵换一个合适回应。",
+        wrong: "Let's draws pictures on Thursday!",
+        right: "Let's draw pictures on Thursday!",
+        prompt: "啵啵邀请大家画画，可动词多了一个小尾巴。",
         reasons: [
-          { zh: "同意借东西，回答 Sure. Here you are。", correct: true },
-          { zh: "You are welcome 可以回答所有问题。", correct: false }
+          { zh: "Let's 后面的动词用原形 draw。", correct: true },
+          { zh: "Let's 后面的动词要加 s。", correct: false }
         ]
       },
-      keySentence: { en: "Who can help me, please? — I can help you. / May I use your pen, please? — Sure. Here you are.", zh: "谁能帮帮我？我可以帮你。我可以借你的钢笔吗？当然可以，给你。" },
+      keySentence: { en: "What day is it today? — It's Thursday. Let's play football on Friday! — OK!", zh: "今天星期几？今天星期四。我们星期五踢足球吧！好的！" },
       parent: {
-        target: "Who can help me? — I can help you. / May I use ...? — Sure. Here you are.",
-        tonight: "请孩子帮一个小忙：拿纸巾、摆碗筷或捡起玩具，用英文邀请和感谢。",
+        target: "What day is it today? — It's ... / Let's ... on ... — OK! / Can I have ...? — Yes, you can.",
+        tonight: "一起看家庭日历，圈出今天，再选一天做一件小事：Let's ... on ...!",
         steps: [
-          "家长说 Who can help me, please?，等孩子主动回应。",
-          "孩子完成后，一起说 You're so kind. 或 Thank you.",
-          "再模拟借笔，用 May I use your pen, please? 和 Sure. Here you are. 对话。"
+          "先按顺序拍手念一周七天。",
+          "家长指日历问 What day is it today?，孩子用 It's ... 回答。",
+          "一起选一天发出邀请：Let's ... on ...!"
         ],
-        homeTask: "设立一天“家庭互助小任务”，每完成一次帮忙，就在彩虹桥上贴一颗小星星。",
-        pitfall: "help you 后面可以接动作，如 pick them up / clean it up；先理解动作，不要求孩子背语法术语。",
-        question: "今天你帮助了谁？别人帮助你时，你说了什么？",
-        microTip: "让孩子真实地帮上忙，再配一句英文，语言会连同“我能做到”的感觉一起被记住。"
+        homeTask: "做一张七日小计划，只安排三件事，并用英语说 Let's ... on ...。",
+        pitfall: "星期前用 on：on Friday；Let's 后接动词原形。",
+        question: "这一周你最期待哪一天？那天想做什么？",
+        microTip: "Tuesday 和 Thursday、Wednesday 容易混，先按顺序拍手念一遍，再看日历指认。"
       },
-      stampReward: { emoji: "🤝", name: "互助彩虹桥", subtitle: "温暖小帮手" }
+      stampReward: { emoji: "📅", name: "七日计划站", subtitle: "一周小管家" }
     }
   ];
 
@@ -1012,10 +1016,12 @@
     coreSkills,
     skillMeta,
     versionNote:
-      "按北京版 2024 年审定、2025—2026 学年启用的二年级上、下册主题与核心语言点原创设计。北京各区、学校教材版本可能不同，请以孩子课本版权页与目录为准。",
+      "按外研新交际英语（2024）二年级上、下册 12 个单元主题与核心语言点原创设计。外研社另有一年级起点《新标准英语》、外研新启航等版本，请以孩子课本版权页与目录为准。",
     sources: [
-      { label: "北京版二年级上册同步内容", url: "https://yyld.51jiaoxi.com/ershang/bjb/" },
-      { label: "北京版二年级下册同步内容", url: "https://yyld.51jiaoxi.com/erxia/bjb/" }
+      { label: "外研新交际二年级上册单词表", url: "https://yyld.51jiaoxi.com/ershang/wyxjj_danci.html" },
+      { label: "外研新交际二年级下册单词表", url: "https://yyld.51jiaoxi.com/erxia/wyxjj_danci.html" },
+      { label: "外研新交际二年级上册同步目录", url: "https://yyld.51jiaoxi.com/ershang/wyxjj/" },
+      { label: "外研新交际二年级下册同步目录", url: "https://yyld.51jiaoxi.com/erxia/wyxjj/" }
     ]
   };
 })();

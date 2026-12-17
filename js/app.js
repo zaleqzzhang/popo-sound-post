@@ -9,7 +9,7 @@
   const SKILL_ORDER = DATA.skillOrder;
   const CORE_SKILLS = DATA.coreSkills;
   const SKILL_META = DATA.skillMeta;
-  const STORAGE_KEY = "popo-sound-post:v1";
+  const STORAGE_KEY = "popo-sound-post:fltrp:v1";
   const DAY = 24 * 60 * 60 * 1000;
   const AVATARS = ["🌱", "🌟", "🐣", "🐳", "🦊", "🐼"];
   const NODE_POSITIONS = [
@@ -1082,7 +1082,7 @@
               <div class="hero-float-note note-three"><strong>用</strong><span>真实交流</span></div>
             </div>
             <div class="hero-copy-card">
-              <div class="eyebrow"><span class="eyebrow-dot"></span>北京版二年级英语 · 12 个声音邮区</div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span>外研新交际二年级英语 · 12 个声音邮区</div>
               <h1>把英语，<br />变成一封<span class="title-highlight">送得到</span>的声音信。</h1>
               <p class="hero-lead">和啵啵一起听清一个声音、拼好一个词、接好一句话，再把它真正说出来。不是刷题，是完成一件小小的事。</p>
               <div class="hero-tools">
@@ -1243,7 +1243,7 @@
             </div>
           </section>
 
-          <section class="map-board-wrap" aria-label="声音地图：北京版二年级上下册十二个邮区">
+          <section class="map-board-wrap" aria-label="声音地图：外研新交际二年级上下册十二个邮区">
             <div class="map-board">
               ${ART.mapBackdrop()}
               <span class="map-volume-ribbon ribbon-a">二年级上册 · 6 站</span>

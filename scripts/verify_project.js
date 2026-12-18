@@ -135,9 +135,14 @@ for (const unitId of unitIds) {
 
 for (const unit of data.units) {
   const markup = scenes.unitScene(unit);
+  const rasterPath = path.join(root, "assets", "illustrations", `${unit.id}.webp`);
   check(
     markup.startsWith("<svg") && markup.length > 5000 && markup.includes("</svg>"),
     `${unit.id} 场景插图可渲染`
+  );
+  check(
+    fs.existsSync(rasterPath) && markup.includes(`assets/illustrations/${unit.id}.webp`),
+    `${unit.id} 高保真 3D 插图存在且已接入`
   );
 }
 

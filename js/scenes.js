@@ -352,14 +352,74 @@
       ${star(592, 76, 0.44, "#ff8062")}${star(82, 256, 0.4, "#50c7a8")}`;
   }
 
+  const RASTER_SCENES = {
+    u1: "assets/illustrations/u1.webp",
+    u2: "assets/illustrations/u2.webp",
+    u3: "assets/illustrations/u3.webp",
+    u4: "assets/illustrations/u4.webp",
+    u5: "assets/illustrations/u5.webp",
+    u6: "assets/illustrations/u6.webp",
+    u7: "assets/illustrations/u7.webp",
+    u8: "assets/illustrations/u8.webp",
+    u9: "assets/illustrations/u9.webp",
+    u10: "assets/illustrations/u10.webp",
+    u11: "assets/illustrations/u11.webp",
+    u12: "assets/illustrations/u12.webp"
+  };
+
+  function weekPlannerOverlay(prefix) {
+    const days = [
+      { label: "Mon", fill: "#e4f3ff", special: "today" },
+      { label: "Tue", fill: "#fff7e3" },
+      { label: "Wed", fill: "#f2f8e7" },
+      { label: "Thu", fill: "#ffe3da", special: "birthday" },
+      { label: "Fri", fill: "#dff5ee", special: "football" },
+      { label: "Sat", fill: "#f2edff" },
+      { label: "Sun", fill: "#fff0d4" }
+    ];
+    const startX = 108;
+    const step = 63.4;
+    const cards = days
+      .map((day, index) => {
+        const x = startX + index * step;
+        const accent = day.special === "birthday" ? "#a23e31" : day.special === "football" ? "#176d5a" : "#345d62";
+        let icon = "";
+        if (day.special === "today") {
+          icon = `<circle cx="${x + 29}" cy="96" r="13" fill="#6bbce8" stroke="#2f7e9f" stroke-width="2.5"/><path d="m${x + 22} 96 5 5 9-11" fill="none" stroke="#fffdf7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="${x + 29}" y="132" text-anchor="middle" font-family="Avenir Next, Arial, sans-serif" font-size="9" font-weight="800" fill="#345d62">today</text>`;
+        } else if (day.special === "birthday") {
+          icon = `<g transform="translate(${x + 29} 94)"><path d="M-19 8h38v16h-38Z" fill="#fffdf7" stroke="#8e4b43" stroke-width="2.5"/><path d="M-19 8c0-10 38-10 38 0" fill="#ff9fb8" stroke="#8e4b43" stroke-width="2.5"/><path d="M0-2v-11" stroke="#8e4b43" stroke-width="2.5" stroke-linecap="round"/><path d="M0-14c-5 4-4 8 0 10 4-2 5-6 0-10Z" fill="#ffd166" stroke="#8e4b43" stroke-width="1.8"/></g><text x="${x + 29}" y="139" text-anchor="middle" font-family="Avenir Next, Arial, sans-serif" font-size="8.5" font-weight="800" fill="#a23e31">birthday</text>`;
+        } else if (day.special === "football") {
+          icon = `<g transform="translate(${x + 29} 95)"><circle r="14" fill="#fffdf7" stroke="#285d50" stroke-width="2.5"/><path d="M0-7 6-3 4 5-4 5-6-3Z" fill="#285d50"/><g fill="#285d50"><circle cx="-11" cy="-3" r="2.6"/><circle cx="11" cy="-3" r="2.6"/><circle cx="0" cy="11" r="2.6"/></g></g><text x="${x + 29}" y="139" text-anchor="middle" font-family="Avenir Next, Arial, sans-serif" font-size="8.5" font-weight="800" fill="#176d5a">football</text>`;
+        } else {
+          icon = `<circle cx="${x + 29}" cy="116" r="5" fill="${accent}" opacity=".18"/>`;
+        }
+        return `<g><text x="${x + 29}" y="63" text-anchor="middle" font-family="Avenir Next, Arial, sans-serif" font-size="9.5" font-weight="800" fill="${accent}">${day.label}</text><rect x="${x}" y="69" width="58" height="103" rx="12" fill="${day.fill}" stroke="${day.special ? accent : "#c8bda9"}" stroke-width="${day.special ? 2.5 : 1.5}"/>${icon}</g>`;
+      })
+      .join("");
+    return `<g filter="url(#${prefix}-plan-shadow)"><defs><filter id="${prefix}-plan-shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3a2d22" flood-opacity=".24"/></filter></defs><rect x="94" y="20" width="464" height="164" rx="17" fill="#fffaf0" stroke="#d4c3a8" stroke-width="2.5"/><path d="M94 49h464" stroke="#e5d6bd" stroke-width="2"/><text x="326" y="40" text-anchor="middle" font-family="Avenir Next, Arial, sans-serif" font-size="12" font-weight="900" letter-spacing=".4" fill="#3c544f">MY HAPPY WEEK</text>${cards}</g>`;
+  }
+
+  function rasterLayer(unit, prefix) {
+    const source = RASTER_SCENES[unit.id];
+    if (!source) return "";
+    const seasonLabel =
+      unit.id === "u4"
+        ? `<g transform="translate(118 48)"><rect x="-44" y="-12" width="88" height="24" rx="12" fill="#fff8ea" fill-opacity=".97" stroke="#b99a73" stroke-width="1.5"/><text y="4" text-anchor="middle" font-family="Avenir Next, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#76563a">spring</text></g>`
+        : "";
+    return `<image href="${source}" x="0" y="0" width="640" height="400" preserveAspectRatio="xMidYMid slice"/>${seasonLabel}${unit.id === "u12" ? weekPlannerOverlay(prefix) : ""}`;
+  }
+
   function unitSceneContent(unit, prefix) {
     const renderers = { u1: sceneOne, u2: sceneTwo, u3: sceneThree, u4: sceneFour, u5: sceneFive, u6: sceneSix, u7: sceneSeven, u8: sceneEight, u9: sceneNine, u10: sceneTen, u11: sceneEleven, u12: sceneTwelve };
-    return (renderers[unit.id] || sceneOne)(unit, prefix);
+    const vectorFallback = (renderers[unit.id] || sceneOne)(unit, prefix);
+    const raster = rasterLayer(unit, prefix);
+    return raster ? vectorFallback + raster : vectorFallback;
   }
 
   function unitScene(unit, options = {}) {
     const prefix = `us-${unit.id}-${++serial}`;
-    return `<svg class="unit-scene-svg ${options.className || ""}" viewBox="0 0 640 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${options.label || unit.station + "：" + unit.titleZh + "场景插图"}">${unitSceneContent(unit, prefix)}</svg>`;
+    const fit = options.fit === "meet" ? "xMidYMid meet" : "xMidYMax slice";
+    return `<svg class="unit-scene-svg ${options.className || ""}" viewBox="0 0 640 400" preserveAspectRatio="${fit}" role="img" aria-label="${options.label || unit.station + "：" + unit.titleZh + "场景插图"}">${unitSceneContent(unit, prefix)}</svg>`;
   }
 
   function postcardArt(unit) {

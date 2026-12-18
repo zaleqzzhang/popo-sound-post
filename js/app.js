@@ -928,7 +928,7 @@
           <div class="parent-unit-scroller">${unitChips}</div>
           <article class="parent-tonight-card" style="--unit-accent:${esc(unit.accent)};--unit-soft:${esc(unit.accentSoft)}">
             <div class="tonight-art">
-              ${ART.unitScene(unit, { className: "tonight-svg" })}
+              ${ART.unitScene(unit, { className: "tonight-svg", fit: "meet" })}
               <div class="tonight-art-caption"><span>第 ${story.episode} 集</span><strong>${esc(story.storyTitle)}</strong></div>
             </div>
             <div class="tonight-copy">
@@ -1005,7 +1005,7 @@
           </div>
           <div class="curriculum-note">
             <strong>教材与配音说明</strong>
-            <p>${esc(DATA.versionNote)} 对白采用 9 种美式英语神经语音（主要角色为 Multilingual 对话神经语音），按 13 个角色配置语速与音高，并经过表演节奏、轻房间反射、EQ、压缩与两遍线性响度母带处理；环境声为程序合成的 24 秒无缝立体声场景循环。</p>
+            <p>${esc(DATA.versionNote)} 对白采用 9 种美式英语神经语音（主要角色为 Multilingual 对话神经语音），按 13 个角色与关键词情绪配置表演节奏，并按 12 集场景配置不同早期反射；再经 EQ、压缩与两遍线性响度母带处理。环境声为程序合成的 24 秒无缝立体声场景循环，场景插图为原创高保真 3D 绘本画面。</p>
           </div>
         </section>
         ${renderFooter()}

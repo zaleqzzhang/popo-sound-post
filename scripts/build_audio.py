@@ -95,22 +95,6 @@ PERFORMANCE_KINDS = {
     "final",
 }
 
-SCENE_ROOM_CHAINS = {
-    "u1": ",aecho=0.86:0.78:20|38:0.036|0.02",     # velvet theater
-    "u2": ",aecho=0.9:0.86:8|16:0.018|0.009",       # open lakeside
-    "u3": ",aecho=0.9:0.84:10|19:0.02|0.01",        # broadcast studio
-    "u4": ",aecho=0.9:0.86:8|16:0.016|0.008",       # windy hill
-    "u5": ",aecho=0.88:0.82:14|26:0.026|0.013",     # cozy closet
-    "u6": ",aecho=0.88:0.82:12|22:0.022|0.011",     # festive street room
-    "u7": ",aecho=0.86:0.8:18|32:0.03|0.015",       # station hall
-    "u8": ",aecho=0.9:0.84:10|20:0.02|0.01",        # town street
-    "u9": ",aecho=0.9:0.86:8|16:0.016|0.008",       # open farm
-    "u10": ",aecho=0.88:0.82:15|28:0.028|0.014",    # classroom
-    "u11": ",aecho=0.87:0.8:16|30:0.03|0.015",      # playground stage
-    "u12": ",aecho=0.88:0.82:14|26:0.026|0.013",    # planning room
-}
-
-
 def parse_delta(value):
     match = re.match(r"\s*([+-]?\d+(?:\.\d+)?)", str(value or "0"))
     return float(match.group(1)) if match else 0.0
@@ -221,18 +205,13 @@ def master_one(entry, raw_path, out_dir, ffmpeg, retries=2):
     filename = "v-" + sha1(entry["key"])[:14] + ".mp3"
     target = out_dir / filename
     common_chain = (
-        "highpass=f=68,lowpass=f=12000,"
-        "equalizer=f=190:t=q:w=1.1:g=1.1,"
-        "equalizer=f=3200:t=q:w=1.2:g=0.45,"
-        "equalizer=f=6500:t=q:w=1.4:g=-0.6,"
-        "acompressor=threshold=0.14:ratio=1.9:attack=14:release=160:makeup=1.1"
+        "highpass=f=70,lowpass=f=10000,"
+        "equalizer=f=190:t=q:w=1.1:g=0.8,"
+        "equalizer=f=3400:t=q:w=1.2:g=-0.5,"
+        "equalizer=f=6500:t=q:w=1.4:g=-1.2,"
+        "acompressor=threshold=0.16:ratio=1.8:attack=16:release=160:makeup=1.0"
     )
-    room_chain = (
-        SCENE_ROOM_CHAINS.get(entry.get("unit"), ",aecho=0.88:0.82:14|27:0.028|0.014")
-        if entry.get("kind") in PERFORMANCE_KINDS
-        else ""
-    )
-    pre_filter = common_chain + room_chain
+    pre_filter = common_chain
     loudnorm_base = "loudnorm=I=-17:TP=-1.5:LRA=7"
     last_error = ""
     for attempt in range(retries):
@@ -719,7 +698,7 @@ def build_ambience(out_dir, ffmpeg):
 def write_map(voice_cast, line_map, ambience_map, stats):
     payload = {
         "version": 2,
-        "generatedBy": "Microsoft Edge neural TTS (en-US + multilingual neural voices), performance prosody, studio room mastering and procedural scene ambience",
+        "generatedBy": "Microsoft Edge neural TTS (en-US + multilingual neural voices), keyword performance prosody, clean two-pass loudness mastering and procedural scene ambience",
         "voiceCast": voice_cast,
         "lines": dict(sorted(line_map.items())),
         "ambience": ambience_map,

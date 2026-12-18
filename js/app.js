@@ -1005,7 +1005,7 @@
           </div>
           <div class="curriculum-note">
             <strong>教材与配音说明</strong>
-            <p>${esc(DATA.versionNote)} 对白采用 9 种美式英语神经语音，按 13 个角色配置语速与音高，并经过 EQ、压缩与响度母带处理；环境声为程序合成的 24 秒无缝场景循环。</p>
+            <p>${esc(DATA.versionNote)} 对白采用 9 种美式英语神经语音（主要角色为 Multilingual 对话神经语音），按 13 个角色配置语速与音高，并经过表演节奏、轻房间反射、EQ、压缩与两遍线性响度母带处理；环境声为程序合成的 24 秒无缝立体声场景循环。</p>
           </div>
         </section>
         ${renderFooter()}

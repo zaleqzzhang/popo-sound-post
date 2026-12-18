@@ -11,30 +11,30 @@
     },
     bobo: {
       name: "啵啵",
-      voice: "en-US-AvaNeural",
+      voice: "en-US-AvaMultilingualNeural",
       rate: "-3%",
       pitch: "+10Hz",
       color: "#229c84",
       emoji: "🫧",
-      note: "友好、有表现力的声音搭档"
+      note: "友好、有表现力的多语神经声音搭档"
     },
     mia: {
       name: "米娅",
-      voice: "en-US-EmmaNeural",
+      voice: "en-US-EmmaMultilingualNeural",
       rate: "-2%",
       pitch: "+6Hz",
       color: "#df627c",
       emoji: "🌷",
-      note: "开朗、清晰的小女孩"
+      note: "开朗、清晰、口语化的多语神经童声"
     },
     leo: {
       name: "利奥",
-      voice: "en-US-BrianNeural",
+      voice: "en-US-BrianMultilingualNeural",
       rate: "-1%",
       pitch: "+7Hz",
       color: "#d98d25",
       emoji: "⚽",
-      note: "自然、亲切的小男孩"
+      note: "自然、亲切的多语神经童声"
     },
     anan: {
       name: "安安",
@@ -101,21 +101,21 @@
     },
     clerk: {
       name: "小助手",
-      voice: "en-US-AvaNeural",
+      voice: "en-US-AvaMultilingualNeural",
       rate: "-3%",
       pitch: "+3Hz",
       color: "#4f9270",
       emoji: "📦",
-      note: "友好、乐于助人的小助手"
+      note: "友好、乐于助人的多语神经小助手"
     },
     coach: {
       name: "示范老师",
-      voice: "en-US-AvaNeural",
+      voice: "en-US-AvaMultilingualNeural",
       rate: "-5%",
       pitch: "+1Hz",
       color: "#247f74",
       emoji: "🎧",
-      note: "清晰、舒适、适合跟读的示范声"
+      note: "清晰、舒适、适合跟读的多语神经示范声"
     }
   };
 

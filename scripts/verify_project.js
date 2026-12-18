@@ -6,13 +6,14 @@ const vm = require("vm");
 const root = path.resolve(__dirname, "..");
 const context = { window: {} };
 vm.createContext(context);
-for (const file of ["js/data.js", "js/story-data.js", "js/audio-map.js"]) {
+for (const file of ["js/data.js", "js/story-data.js", "js/audio-map.js", "js/scenes.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
 }
 
 const data = context.window.SoundPostData;
 const story = context.window.SoundPostStoryData;
 const audio = context.window.SoundPostAudioMap;
+const scenes = context.window.SoundPostScenes;
 const errors = [];
 const checks = [];
 
@@ -130,6 +131,14 @@ for (const name of ambienceNames) {
 }
 for (const unitId of unitIds) {
   check(Boolean(audio.ambience[story.units[unitId].ambience]), `${unitId} 环境声映射存在`);
+}
+
+for (const unit of data.units) {
+  const markup = scenes.unitScene(unit);
+  check(
+    markup.startsWith("<svg") && markup.length > 5000 && markup.includes("</svg>"),
+    `${unit.id} 场景插图可渲染`
+  );
 }
 
 const audioFiles = fs.readdirSync(path.join(root, "assets", "audio")).filter((name) => name.endsWith(".mp3"));

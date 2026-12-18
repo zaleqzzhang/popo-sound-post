@@ -14,6 +14,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -86,14 +87,61 @@ def load_queue():
             pass
 
 
+PERFORMANCE_KINDS = {
+    "line",
+    "branch-prompt",
+    "branch-option",
+    "branch-reaction",
+    "final",
+}
+
+
+def parse_delta(value):
+    match = re.match(r"\s*([+-]?\d+(?:\.\d+)?)", str(value or "0"))
+    return float(match.group(1)) if match else 0.0
+
+
+def format_rate(value):
+    rounded = int(round(float(value)))
+    return ("%+d" % rounded) + "%"
+
+
+def format_pitch(value):
+    rounded = int(round(float(value)))
+    return ("%+d" % rounded) + "Hz"
+
+
+def prosody_for(entry, config):
+    """Add subtle, repeatable acting beats on top of the role baseline."""
+    rate = parse_delta(config.get("rate", "+0%"))
+    pitch = parse_delta(config.get("pitch", "+0Hz"))
+    kind = entry.get("kind", "")
+    text = entry.get("text", "")
+    if kind in PERFORMANCE_KINDS:
+        scale = 0.45 if entry.get("voice") == "narrator" else 1.0
+        if "..." in text or "…" in text:
+            rate -= 2.6 * scale
+            pitch -= 0.6 * scale
+        if "!" in text:
+            rate += 1.4 * scale
+            pitch += 0.9 * scale
+        if "?" in text:
+            rate += 0.5 * scale
+            pitch += 1.0 * scale
+        rate = max(-12.0, min(4.0, rate))
+        pitch = max(-8.0, min(16.0, pitch))
+    return format_rate(rate), format_pitch(pitch)
+
+
 def synthesize_one(entry, voice_cast, cache_dir, edge, retries=4):
     config = voice_cast[entry["voice"]]
+    rate, pitch = prosody_for(entry, config)
     cache_key = sha1(
         "|".join(
             [
                 config["voice"],
-                config.get("rate", "+0%"),
-                config.get("pitch", "+0Hz"),
+                rate,
+                pitch,
                 entry["text"],
             ]
         )
@@ -113,9 +161,9 @@ def synthesize_one(entry, voice_cast, cache_dir, edge, retries=4):
                 "--voice",
                 config["voice"],
                 "--rate",
-                config.get("rate", "+0%"),
+                rate,
                 "--pitch",
-                config.get("pitch", "+0Hz"),
+                pitch,
                 "--text",
                 entry["text"],
                 "--write-media",
@@ -141,15 +189,51 @@ def synthesize_one(entry, voice_cast, cache_dir, edge, retries=4):
 def master_one(entry, raw_path, out_dir, ffmpeg, retries=2):
     filename = "v-" + sha1(entry["key"])[:14] + ".mp3"
     target = out_dir / filename
-    audio_filter = (
-        "highpass=f=70,lowpass=f=11500,"
-        "equalizer=f=220:t=q:w=1.0:g=1.0,"
-        "equalizer=f=3300:t=q:w=1.1:g=0.8,"
-        "acompressor=threshold=0.12:ratio=2:attack=12:release=140:makeup=1.2,"
-        "loudnorm=I=-17:TP=-1.5:LRA=7"
+    common_chain = (
+        "highpass=f=68,lowpass=f=12000,"
+        "equalizer=f=190:t=q:w=1.1:g=1.1,"
+        "equalizer=f=3200:t=q:w=1.2:g=0.45,"
+        "equalizer=f=6500:t=q:w=1.4:g=-0.6,"
+        "acompressor=threshold=0.14:ratio=1.9:attack=14:release=160:makeup=1.1"
     )
+    room_chain = ",aecho=0.86:0.78:14|27:0.03|0.016" if entry.get("kind") in PERFORMANCE_KINDS else ""
+    pre_filter = common_chain + room_chain
+    loudnorm_base = "loudnorm=I=-17:TP=-1.5:LRA=7"
     last_error = ""
     for attempt in range(retries):
+        audio_filter = pre_filter + "," + loudnorm_base
+        measure_command = [
+            ffmpeg,
+            "-hide_banner",
+            "-nostats",
+            "-i",
+            str(raw_path),
+            "-af",
+            pre_filter + "," + loudnorm_base + ":print_format=json",
+            "-f",
+            "null",
+            "-",
+        ]
+        measured = run(measure_command, timeout=75, check=False)
+        match = re.search(r'\{\s*"input_i".*?\}', measured.stderr or "", re.S)
+        if match:
+            try:
+                data = json.loads(match.group(0))
+                audio_filter = (
+                    pre_filter
+                    + ","
+                    + loudnorm_base
+                    + ":measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true"
+                    % (
+                        data["input_i"],
+                        data["input_tp"],
+                        data["input_lra"],
+                        data["input_thresh"],
+                        data["target_offset"],
+                    )
+                )
+            except (KeyError, ValueError, json.JSONDecodeError):
+                pass
         command = [
             ffmpeg,
             "-y",
@@ -167,7 +251,7 @@ def master_one(entry, raw_path, out_dir, ffmpeg, retries=2):
             "-c:a",
             "libmp3lame",
             "-b:a",
-            "80k",
+            "96k",
             str(target),
         ]
         result = run(command, timeout=75, check=False)
@@ -588,7 +672,7 @@ def build_ambience(out_dir, ffmpeg):
                 "-c:a",
                 "libmp3lame",
                 "-b:a",
-                "112k",
+                "128k",
                 str(target),
             ]
             run(command, timeout=120)
@@ -600,7 +684,7 @@ def build_ambience(out_dir, ffmpeg):
 def write_map(voice_cast, line_map, ambience_map, stats):
     payload = {
         "version": 2,
-        "generatedBy": "Microsoft Edge neural TTS (en-US voices) + ffmpeg mastering + procedural scene ambience",
+        "generatedBy": "Microsoft Edge neural TTS (en-US + multilingual neural voices), performance prosody, studio room mastering and procedural scene ambience",
         "voiceCast": voice_cast,
         "lines": dict(sorted(line_map.items())),
         "ambience": ambience_map,

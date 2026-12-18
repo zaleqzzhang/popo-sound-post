@@ -697,7 +697,7 @@ def build_ambience(out_dir, ffmpeg):
 
 def write_map(voice_cast, line_map, ambience_map, stats):
     payload = {
-        "version": 2,
+        "version": 3,
         "generatedBy": "Microsoft Edge neural TTS (en-US + multilingual neural voices), keyword performance prosody, clean two-pass loudness mastering and procedural scene ambience",
         "voiceCast": voice_cast,
         "lines": dict(sorted(line_map.items())),

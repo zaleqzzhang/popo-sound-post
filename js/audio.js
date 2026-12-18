@@ -3,6 +3,11 @@
   const lineMap = map.lines || {};
   const ambienceMap = map.ambience || {};
   const voiceCast = map.voiceCast || {};
+  const assetVersion = map.version || 1;
+
+  function audioUrl(file) {
+    return `assets/audio/${file}?v=${assetVersion}`;
+  }
 
   let enabled = true;
   let ambienceEnabled = true;
@@ -157,7 +162,7 @@
       return;
     }
     stopAmbience(true);
-    const audio = new Audio(`assets/audio/${ambienceMap[name]}`);
+    const audio = new Audio(audioUrl(ambienceMap[name]));
     audio.loop = true;
     audio.preload = "auto";
     audio.volume = 0.38;
@@ -278,7 +283,7 @@
       return true;
     }
 
-    const audio = new Audio(`assets/audio/${audioFile}`);
+    const audio = new Audio(audioUrl(audioFile));
     audio.preload = "auto";
     audio.playbackRate = slow ? 0.78 : 1;
     audio.preservesPitch = true;
@@ -373,7 +378,7 @@
       return;
     }
 
-    const audio = new Audio(`assets/audio/${audioFile}`);
+    const audio = new Audio(audioUrl(audioFile));
     audio.preload = "auto";
     audio.playbackRate = dialogue.slow ? 0.8 : 1;
     audio.preservesPitch = true;
